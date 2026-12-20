@@ -1,0 +1,17 @@
+import 
+    test.*,
+    test.module.*,
+    data.algorithms.strings.(trim);
+
+TEST_trim() {
+    expectEqual(
+        trim("   \t A string,\nthat\tneeds trimming. \n  \n "),
+        "A string,\nthat\tneeds trimming.",
+    );
+    expectEqual(
+        trim("*** message ***", x => (x == '*' or x == ' ')),
+        "message"
+    );
+}
+
+private main() = testMainModule();

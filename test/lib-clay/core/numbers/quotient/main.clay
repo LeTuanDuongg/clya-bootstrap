@@ -1,0 +1,7 @@
+import printer.(println);
+main(){
+	println(10 \ 2 \ 2);
+	var a = 5;
+	a \: 2;
+	println(a);
+}

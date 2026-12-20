@@ -1,0 +1,28 @@
+import data.strings.*;
+
+import parsing.combinators.strings.*;
+
+import test.*;
+
+main() = testMain(
+    TestSuite("parsing.combinators.strings", array(
+        TestCase("literalString with string constant parameter", -> {
+            var p = literalString("hi");
+
+            {
+                var s = String("hi there");
+                var input = iterator(s);
+                var r = p(input);
+                expectEqual(String("hi"), String(require(r)));
+                expectEqual(String(" there"), String(input));
+            }
+
+            {
+                var s = String("there");
+                var input = iterator(s);
+                var r = p(input);
+                expectTrue(nothing?(r));
+            }
+        }),
+    )));
+

@@ -1,0 +1,8 @@
+import printer.(println);
+import numbers.parser.*;
+import complex.*;
+
+main() {
+    println(parse(Float80, "4.5"));
+    println(parse(Imag80, "7.75"));
+}

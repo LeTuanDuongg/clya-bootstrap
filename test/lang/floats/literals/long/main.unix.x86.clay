@@ -1,0 +1,8 @@
+import printer.formatter.(repr);
+import printer.(println);
+
+main() {
+    println(repr(0x8.0000_0000_0000_001p111l));
+    println(repr(0x8.0000_0000_0000_002p222l));
+    println(repr(0x8.0000_0000_0000_003p333l));
+}

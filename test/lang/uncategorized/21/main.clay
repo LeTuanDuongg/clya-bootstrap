@@ -1,0 +1,27 @@
+import printer.(println);
+import sharedpointers.*;
+
+record Foo (
+    value:Int
+);
+
+overload Foo() = Foo(0);
+
+overload Foo(value:Int) --> returned:Foo {
+    returned.value = value;
+    println("constructed value = ", returned.value);
+}
+
+overload Foo(f:Foo) = Foo(f.value);
+
+overload destroy(f:Foo) {
+    println("destroyed value = ", f.value);
+}
+
+main() {
+    var p = new(Foo(10));
+    var q = new(Foo());
+    println("assigning");
+    q = p;
+    println("assigned");
+}

@@ -1,0 +1,1 @@
+interface declares return type Float64, but overload returns type Int32

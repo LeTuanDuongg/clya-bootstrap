@@ -1,0 +1,14 @@
+import printer.(println);
+
+record R1(x:Int);
+
+main() {
+    var r = R1(10);
+    foo(20 + r.x);
+}
+
+alias foo(x) {
+    var f = () => { println(x); };
+    f();
+}
+

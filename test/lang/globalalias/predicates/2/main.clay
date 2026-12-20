@@ -1,0 +1,13 @@
+import printer.(println);
+
+private Ok?() = true;
+
+[when Ok?()] alias touchable = 1;
+
+[when false] alias untouchable = 1;
+
+main() {
+    println(touchable);
+    println(untouchable);
+}
+

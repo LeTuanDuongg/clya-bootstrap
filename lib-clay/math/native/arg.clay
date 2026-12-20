@@ -1,0 +1,5 @@
+
+import math.native.protocol.*;
+
+[T when Complex?(T) ]
+arg(x:T) = atan2(imagValue(x),real(x));

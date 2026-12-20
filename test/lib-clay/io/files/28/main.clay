@@ -1,0 +1,8 @@
+import printer.(println);
+import io.files.*;
+
+main() {
+    var name = "test.txt";
+    var f = File(name);
+    println(name, " is ", fileSize(f), " bytes.");
+}

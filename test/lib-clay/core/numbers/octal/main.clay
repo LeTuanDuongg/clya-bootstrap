@@ -1,0 +1,7 @@
+import printer.(println);
+
+main() {
+    println(0177);
+    println(0199);
+    println(octal("0177"));
+}

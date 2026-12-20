@@ -1,0 +1,12 @@
+import io.sockets.*;
+import printer.(println);
+
+main() {
+    startSockets();
+
+    var x = ListenSocket(Inet(INADDR_LOOPBACK, 1234));
+
+    var y = move(x);
+    x = move(y);
+    println("ok");
+}

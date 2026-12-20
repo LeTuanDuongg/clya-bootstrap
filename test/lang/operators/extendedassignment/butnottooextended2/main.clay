@@ -1,0 +1,5 @@
+import data.vectors.*;
+
+main() {
+    Vector[Int]() = Vector[Int]();
+}

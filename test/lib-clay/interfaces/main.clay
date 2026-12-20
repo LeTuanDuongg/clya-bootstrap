@@ -1,0 +1,26 @@
+import interfaces.*;
+import test.memory.*;
+import data.deques.*;
+import printer.(println,print);
+import data.vectors.*;
+
+record TestInterface = interfaceType(
+    [print, [],    []],
+    [size,  [],    SizeT],
+);
+
+main() {
+    var objects = array(
+        allocateBox(TestInterface, "hello world"),
+        allocateBox(TestInterface, array(1, 2, 3, 4)),
+        allocateBox(TestInterface, vector(5.0f, 6.0f, 7.0f)),
+    );
+
+    for (object in objects) {
+        invoke(print, object);
+        println(" size ", invoke(size, object));
+
+        // NB: memory not automatically managed for boxes
+        freeObject(object);
+    }
+}

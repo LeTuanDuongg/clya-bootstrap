@@ -1,0 +1,20 @@
+// issue #36
+
+import printer.formatter.(repr);
+import printer.(println);
+
+record Thingy[XX] ();
+
+define foo;
+
+overload foo(x) { println("not a tuple"); }
+
+[..X] overload foo(#Thingy[[..X]]) { println(repr(..X)); }
+
+main() {
+    foo(Thingy[[]]);
+    foo(Thingy[[Int]]);
+    foo(Thingy[[Int, Char]]);
+
+    foo(Thingy[Int]);
+}

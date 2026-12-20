@@ -1,0 +1,20 @@
+import printer.(println);
+import data.sequences.*;
+import data.vectors.*;
+
+f(n) {
+    switch (n)
+    case (0) return StringLiteralRef("zero");
+    case (1) return StringLiteralRef("one");
+    case (2, 3)
+        return StringLiteralRef("two or three");
+    else
+        return StringLiteralRef("other");
+}
+
+main() {
+    var a = range(6);
+    var b = mapped(f, a);
+    var c = mapped(Tuple, a, b);
+    println(Vector(c));
+}

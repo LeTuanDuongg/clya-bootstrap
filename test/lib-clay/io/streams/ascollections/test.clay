@@ -1,0 +1,27 @@
+import 
+    data.strings.*,
+    io.streams.*,
+    io.streams.memory.*,
+    test.*,
+    test.module.*;
+
+
+TEST_InputStream_as_Iterator() {
+    var s = "elk";
+    var i = MemoryInputStream(begin(s), end(s));
+    expectEqual(Byte('e'), getValue(nextValue(i)));
+    expectEqual(Byte('l'), getValue(nextValue(i)));
+    expectEqual(Byte('k'), getValue(nextValue(i)));
+    expectEqual(nothing(Byte), nextValue(i));
+}
+
+TEST_OutputStream_push_protocol() {
+    var a = Array[Char, 4]();
+    var s = MemoryOutputStream(a);
+    push(s, 'p');
+    push(s, Byte('u'));
+    push(s, "sh");
+    expectEqual("push", String(coordinateRange(begin(a), end(a))));
+}
+
+private main() = testMainModule();

@@ -1,0 +1,27 @@
+import printer.(println);
+import libc;
+
+main() {
+    println(Type(libc.printf));
+    info(libc.printf);
+    info(libc.strcpy);
+}
+
+
+define info;
+
+[In,Out]
+overload info(x:VarArgsCCodePointer[In,Out]) {
+    println();
+    println("VarArgsCCodePointer");
+    println("In = ", ..unpack(In));
+    println("Out = ", ..unpack(Out));
+}
+
+[In,Out]
+overload info(x:CCodePointer[In,Out]) {
+    println();
+    println("CCodePointer");
+    println("In = ", ..unpack(In));
+    println("Out = ", ..unpack(Out));
+}

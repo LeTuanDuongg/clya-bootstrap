@@ -1,0 +1,10 @@
+import printer.formatter.(repr);
+import printer.(println);
+
+[..T] foo(x:Tuple[..T]) { println(repr(..T)); }
+
+main() {
+    foo([]);
+    foo([1]);
+    foo([1, '2']);
+}

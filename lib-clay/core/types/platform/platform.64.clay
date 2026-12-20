@@ -1,0 +1,12 @@
+
+
+/// @section  type aliases for 64-bit platforms 
+
+alias PtrInt = Int64;
+alias UPtrInt = UInt64;
+
+alias CLong = Int64;
+alias CULong = UInt64;
+
+alias CLongDouble = Float80;
+alias CComplexLongDouble = Complex80;

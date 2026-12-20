@@ -1,0 +1,5 @@
+import math.native.protocol.*;
+import complex.*;
+
+[T,U when (Float?(T,U) or Complex?(T,U)) ]
+forceinline beta(x:T, y:U) = exp(lgamma(x)+lgamma(y)-lgamma(x+y));

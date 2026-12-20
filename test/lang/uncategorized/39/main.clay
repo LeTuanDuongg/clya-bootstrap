@@ -1,0 +1,20 @@
+import printer.(print);
+import io.files.(File,lines);
+import io.files;
+import data.strings.*;
+import data.vectors.*;
+
+main() {
+    {
+        var f = File("test.txt");
+        for (line in lines(f))
+            print(line);
+    }
+    {
+        var lines = Vector[String]();
+        for (line in io.files.lines(File("test.txt")))
+            push(lines, line);
+        for (x in lines)
+            print(x);
+    }
+}

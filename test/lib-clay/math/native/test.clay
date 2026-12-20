@@ -1,0 +1,64 @@
+// Test math functions
+
+import numbers.floats.(nan,infinity,negativeInfinity);
+import math.native.constants.(M_PI);
+import math.native.*;
+import printer.(println);
+
+
+var fdata[T] = array(T(0), T(1), T(-1), T(3), T(38) , T(355) , 
+        T(2147483647.0), T(9223372036854775807.0), T(-2147483648.0), 
+        T(-9223372036854775808.0), T(M_PI), T(-M_PI), nan(T), -nan(T),
+        infinity(T), negativeInfinity(T), LeastPositive(T),
+        LeastPositiveNormalized(T), GreatestPositiveFinite(T));
+
+var idata[T] = array(T(0),T(1),T(-1),T(3),T(38),Least(T)+T(1),Greatest(T));
+
+alias C1[T] = CodePointer[[T],[T]];
+alias C2[T] = CodePointer[[T,T],[T]];
+
+var oneArgFuncs[T] = array(T(abs),T(recip),T(sqrt),T(rsqrt),
+                            T(cbrt),T(square),T(cube),T(trunc),T(round),
+                            T(ceil),T(floor),T(rint),T(significand),T(sin),
+                            T(cos),T(tan),T(asin),T(acos),T(atan),T(sinh),
+                            T(cosh),T(tanh),T(exp),T(expm1),T(sigmoid),
+                            T(log),T(log10),T(log2),T(log1p),T(erf),T(erfc),
+                            T(gamma),T(lgamma),T(sec),T(csc),T(cot),T(asec),
+                            T(acsc),T(acot),T(sech),T(csch),T(coth),T(asech),
+                            T(acsch),T(acoth));
+
+//T(ilogb),
+//T(j0),T(j1),T(i1),
+                
+
+var twoArgFuncs[T] = array(T(hypot),T(pow),T(beta),T(atan2));
+
+var intFuncs[T] = array(T(abs), T(sign));
+
+evalFuncs(funcs,data) {
+    for(f in funcs) {
+        for(i in data)
+            println(f(i));
+        println();            
+    }
+}
+
+
+evalFuncs2(funcs,data) {
+    for(f in funcs) {
+        for(i in data)
+            for(j in data)
+                println(f(i,j));
+        
+        println();            
+    }
+}
+
+main() {
+
+    evalFuncs(oneArgFuncs[C1[Double]],fdata[Double]);
+    evalFuncs2(twoArgFuncs[C2[Double]],fdata[Double]);
+    
+    ..for (t in Int8,Int16,Int32,Int64)
+        evalFuncs(intFuncs[C1[t]],idata[t]);
+}

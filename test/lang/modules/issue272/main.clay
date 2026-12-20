@@ -1,0 +1,12 @@
+import
+	foo,
+	foo.(A, B),
+	foo.bar,
+	printer,
+	printer.(println),
+	__primitives__;
+
+main() {
+    println(StaticModule(A) == StaticModule(B));
+    println(StaticModule(foo.bar.A) == foo.bar);
+}

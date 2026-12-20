@@ -1,0 +1,29 @@
+Testing test uses repr to print values:
+  in expectEqual:
+    `"\t"` is expected to equal "\n" but is "\t"
+    -- FAILED
+  in expectNotEqual:
+    `"\n"` is expected not to equal "\n" but is "\n"
+    -- FAILED
+  in expectEqualValues:
+    `'\x12', "x\t"` are expected to equal:
+      '\r', "x\t"
+    but are:
+      '\x12', "x\t"
+    -- FAILED
+  in expectIterator and expectSequence:
+    `iterator(vs)` is expected to contain:
+      4u
+    but contains:
+      1u
+      17u
+
+    `vs` is expected to contain:
+      12u
+    but contains:
+      1u
+      17u
+    -- FAILED
+-- test uses repr to print values: 0 expectations passed; 5 failed (0 xfail)
+Overall: 0 expectations passed; 5 failed (0 xfail)
+TESTS FAILED

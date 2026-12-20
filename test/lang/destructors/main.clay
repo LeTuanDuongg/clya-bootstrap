@@ -1,0 +1,15 @@
+import destructors.*;
+import printer.(println);
+
+var destroyed = false;
+
+destroyThingy(x) { println("destroying ", x); destroyed = true; }
+
+scope() {
+    var y = destroyedBy(5, destroyThingy);
+}
+
+main() {
+    scope();
+    println("destroyed? ", destroyed);
+}

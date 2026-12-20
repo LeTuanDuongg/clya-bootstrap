@@ -1,0 +1,10 @@
+import printer.(println);
+[T] variant Foo[T] (Int, T);
+
+[T when Integer?(T)]
+variant Bar[T] (Int, T);
+
+main() {
+    println(Foo[Float](3.0f));
+    println(Bar[Float](3.0f));
+}

@@ -1,0 +1,39 @@
+import paged.*;
+import printer.(println,print);
+import io.files.*;
+
+record Node (
+    value : Int,
+    next : SharedPointer[Node],
+);
+
+printList(node_) {
+    var node = node_;
+    while (not null?(node)) {
+        print(node^.value, ", ");
+        node = node^.next;
+    }
+    println();
+}
+
+listLength(node_) {
+    var node = node_;
+    var n = 0;
+    while (not null?(node)) {
+        n +: 1;
+        node = node^.next;
+    }
+    return n;
+}
+
+main() {
+    initializePaging("temppaged.data", 100*1000);
+
+    var root = NamedScalar[SharedPointer[Node]]("temp_stack.data", nullShared(Node));
+
+    var n = listLength(root^);
+    var node = new(Node(n, root^));
+    root^ = node;
+
+    printList(root^);
+}

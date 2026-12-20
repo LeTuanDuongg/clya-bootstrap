@@ -1,0 +1,15 @@
+import 
+    test.*,
+    test.module.*;
+
+TEST_GenericException() {
+    var f = -> { throw GenericException("hi there"); };
+    expectExceptionType(GenericException, f);
+}
+
+TEST_throw_string() {
+    var f = -> { throw "hi there"; };
+    expectException(GenericException("hi there"), f);
+}
+
+private main() = testMainModule();

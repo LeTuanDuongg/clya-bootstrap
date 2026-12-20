@@ -1,0 +1,233 @@
+
+
+
+/// @section  eachValue, mapValues, foldValues, weaveValues, reverseValues
+
+forceinline eachValue(fn, ..xs) {
+    ..for (x in xs) {
+        fn(x);
+    }
+}
+
+define mapValues private overload;
+forceinline overload mapValues(fn, forward x, forward ..xs)
+    = forward ..fn(x), ..mapValues(fn, ..xs);
+forceinline overload mapValues(fn) = ;
+
+private define _mapIndexedValues;
+[n] forceinline overload _mapIndexedValues(fn, #n, forward x, forward ..xs)
+    = forward ..fn(x, n), .._mapIndexedValues(fn, #n+1, ..xs);
+[n] forceinline overload _mapIndexedValues(fn, #n) = ;
+
+mapIndexedValues(fn, forward ..values) = forward .._mapIndexedValues(fn, #0, ..values);
+
+// filter values using given predicate
+// unlike most other functions, all parameters must be static values
+[Fn]
+define filterValues(#Fn, ..xs) private overload;
+[Fn, First when Fn(First)]
+overload filterValues(#Fn, #First, ..xs) = #First, ..filterValues(#Fn, ..xs);
+[Fn, First when not Fn(First)]
+overload filterValues(#Fn, #First, ..xs) = ..filterValues(#Fn, ..xs);
+[Fn]
+overload filterValues(#Fn) = ;
+
+define foldValues private overload;
+forceinline overload foldValues(fn, forward x, forward ..xs)
+    = fn(x, foldValues(fn, ..xs));
+forceinline overload foldValues(fn, forward x) = forward x;
+
+define foldlValues private overload;
+forceinline overload foldlValues(fn, forward x1, forward x2, forward ..xs)
+    = foldlValues(fn, fn(x1, x2), ..xs);
+forceinline overload foldlValues(fn, forward x) = forward x;
+
+define weaveValues private overload;
+forceinline default weaveValues(between, forward x, forward ..xs)
+    = forward x, between, ..weaveValues(between, ..xs);
+forceinline overload weaveValues(between, forward x, forward y)
+    = forward x, between, y;
+forceinline overload weaveValues(between, forward x) = forward x;
+forceinline overload weaveValues(between) = ;
+
+define reverseValues private overload;
+forceinline overload reverseValues() = ;
+forceinline overload reverseValues(forward x, forward ..xs) = forward ..reverseValues(..xs), x;
+
+
+/// @section  countOccurrences, firstValue 
+
+define countOccurrences private overload;
+forceinline overload countOccurrences(value) = 0;
+[value1, value2]
+forceinline overload countOccurrences(#value1, #value2, forward ..xs)
+    = countOccurrences(#value1, ..xs);
+[value]
+forceinline overload countOccurrences(#value, #value, forward ..xs)
+    = 1 + countOccurrences(#value, ..xs);
+
+forceinline firstValue(forward a, ..rest) = forward a;
+
+forceinline restValues(a, forward ..rest) = forward ..rest;
+
+forceinline lastValue(..a, forward last) = forward last;
+
+
+
+/// @section  replicateValue, allValues?, anyValues?, equalValues?, inValues? 
+
+[n when n >= 0]
+define replicateValue(a, #n) private overload;
+
+[n when n > 0]
+forceinline overload replicateValue(a, #n) = a, ..replicateValue(a, #(n-1));
+[n when n == 0]
+forceinline overload replicateValue(a, #n) = ;
+
+forceinline allValues?(pred, ..rest) {
+    ..for (x in rest) {
+        if (not pred(x))
+            return false;
+    }
+    return true;
+}
+
+forceinline anyValues?(pred, ..rest) {
+    ..for (x in rest) {
+        if (pred(x))
+            return true;
+    }
+    return false;
+}
+
+forceinline equalValues?(a, ..rest) = allValues?(x => a == x, ..rest);
+
+inValues?(a, ..rest) = anyValues?(x => a == x, ..rest);
+
+
+
+/// @section  capture/forward values 
+
+// captureValue, forwardValue, capturedRef
+
+private record CapturedLValue[T] (
+    ptr : Pointer[T]
+);
+
+private record CapturedRValue[T] (
+    value: T
+);
+
+define CapturedValue?(a) : Bool private overload;
+
+default CapturedValue?(a) : Bool = false;
+[T]
+overload CapturedValue?(#CapturedLValue[T]) : Bool = true;
+[T]
+overload CapturedValue?(#CapturedRValue[T]) : Bool = true;
+
+define captureValue(v) private overload;
+forceinline overload captureValue(rvalue x) = CapturedRValue(move(x));
+forceinline overload captureValue(ref x) = CapturedLValue(@x);
+
+[V when CapturedValue?(V)]
+define forwardValue(v:V) private overload;
+[T] forceinline overload forwardValue(x:CapturedRValue[T]) = move(x.value);
+[T] forceinline overload forwardValue(x:CapturedLValue[T]) = ref x.ptr^;
+
+[V when CapturedValue?(V)]
+define capturedRef(v:V) private overload;
+[T] forceinline overload capturedRef(x:CapturedRValue[T]) = ref x.value;
+[T] forceinline overload capturedRef(x:CapturedLValue[T]) = ref x.ptr^;
+
+// captureValues, forwardValues, capturedRefs
+
+forceinline captureValues(forward ..args) = Tuple(..mapValues(captureValue, ..args));
+
+[..T when allValues?(CapturedValue?, ..T)]
+forceinline forwardValues(x:Tuple[..T]) =
+    forward ..mapValues(forwardValue, ..unpackTupleRef(x));
+
+[..T when allValues?(CapturedValue?, ..T)]
+forceinline capturedRefs(x:Tuple[..T]) =
+    forward ..mapValues(capturedRef, ..unpackTupleRef(x));
+
+
+
+/// @section  expand values from sequence or iterator  
+[S, n when Sequence?(S)]
+sequenceValues(seq: S, #n) = forward ..iteratorValues(iterator(seq), #n);
+
+[I, n when Iterator?(I)]
+define iteratorValues(iter:I, #n) private overload;
+
+overload iteratorValues(iter, #0) = ;
+[n when n > 0]
+overload iteratorValues(iter, #n) {
+    var v = nextValue(iter);
+    assert["boundsChecks"](hasValue?(v));
+    return forward ..getValue(v), ..iteratorValues(iter, #(n-1));
+}
+
+
+
+/// @section  iterate over two sets of values in tandem 
+define eachValue2 private overload;
+
+[n when n > 0]
+overload eachValue2(fn, #n, forward x, forward ..xs) {
+    fn(x, nthValue(#(n-1), ..xs));
+    return ..eachValue2(fn, #(n-1), ..withoutNthValue(#(n-1), ..xs));
+}
+overload eachValue2(fn, #0, forward ..xs) { }
+
+define mapValues2 private overload;
+[n when n > 0]
+overload mapValues2(fn, #n, forward x, forward ..xs)
+    = forward fn(x, nthValue(#(n-1), ..xs)),
+      ..mapValues2(fn, #(n-1), ..withoutNthValue(#(n-1), ..xs));
+overload mapValues2(fn, #0, forward ..xs) = ;
+
+
+
+/// @section  treat multiple #tuple values as key-values pairs 
+
+define assocValue private overload;
+
+[key]
+default assocValue(#key, kv, forward ..kvs) = forward ..assocValue(#key, ..kvs);
+
+[key, ..T]
+overload assocValue(#key, forward kv: Tuple[Static[key], ..T], ..kvs)
+    = forward ..restValues(..unpack(kv));
+
+
+[key]
+define assocValue?(#key, ..kvs) : Bool private overload;
+[key]
+overload assocValue?(#key) : Bool = false;
+[key]
+overload assocValue?(#key, kv, ..kvs) : Bool = assocValue?(key, ..kvs);
+[key, ..T]
+overload assocValue?(#key, kv: Tuple[Static[key], ..T], ..kvs) : Bool = true;
+
+define assocCountValues private overload;
+[key]
+overload assocCountValues(#key) = -1;
+[key]
+overload assocCountValues(#key, kv, ..kvs) = assocCountValues(key, ..kvs);
+[key, ..T]
+overload assocCountValues(#key, kv: Tuple[Static[key], ..T], ..kvs) = countValues(..T);
+
+
+
+/// @section  find the index of a value within a value list 
+
+private define _valueIndex;
+[n, value, other]
+overload _valueIndex(#n, #value, #other, ..etc)
+    = _valueIndex(#(n+1), #value, ..etc);
+[n, value]
+overload _valueIndex(#n, #value, #value, ..etc) = n;
+[value]
+valueIndex(#value, ..etc) = _valueIndex(#0, #value, ..etc);

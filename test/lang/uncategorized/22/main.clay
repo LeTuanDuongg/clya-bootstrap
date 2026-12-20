@@ -1,0 +1,24 @@
+import printer.(println);
+
+define RValue?;
+alias overload RValue?(rvalue x) = 1;
+alias overload RValue?(ref x) = 0;
+
+foo1() {
+    println("returning a rvalue");
+    return 5;
+}
+
+var x = 5;
+
+foo2() {
+    println("returning a ref");
+    return ref x;
+}
+
+main() {
+    var result1 = RValue?(foo1());
+    println("RValue?(foo1()) = ", result1);
+    var result2 = RValue?(foo2());
+    println("RValue?(foo2()) = ", result2);
+}

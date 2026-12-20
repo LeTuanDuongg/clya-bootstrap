@@ -1,0 +1,59 @@
+import paged.misc.*;
+
+import data.strings;
+import io.mapping.*;
+import io.filesystem.*;
+import io.files.*;
+
+
+/// @section  NamedScalar[T] 
+
+record NamedScalar[T] (
+    fileName : data.strings.String,
+    file : File,
+    mapping : FileMapping,
+);
+
+[T]
+overload RegularRecord?(#NamedScalar[T]) = false;
+
+
+
+/// @section  constructor 
+
+[S,T when String?(S)]
+overload NamedScalar[T](fileName:S, initial:T) {
+    if (pathExists?(fileName)) {
+        var f = File(fileName, READ_WRITE);
+        var mapping = FileMapping(f, MAP_READ_WRITE);
+        return NamedScalar[T](data.strings.String(fileName), f, mapping);
+    }
+    else {
+        var f = File(fileName, CREATE);
+        // FIXME: not exception safe
+        resizeFile(f, TypeSize(T));
+        var mapping = FileMapping(f, MAP_READ_WRITE);
+        var ptr = Pointer[T](mappingAddress(mapping));
+        ptr^ <-- initial;
+        return NamedScalar[T](data.strings.String(fileName), f, mapping);
+    }
+}
+
+
+
+/// @section  destroy 
+
+[T]
+overload destroy(x:NamedScalar[T]) {
+    destroy(x.mapping);
+    destroy(x.file);
+    destroy(x.fileName);
+}
+
+
+
+/// @section  dereference 
+
+[T]
+overload dereference(x:NamedScalar[T]) =
+    ref Pointer[T](mappingAddress(x.mapping))^;

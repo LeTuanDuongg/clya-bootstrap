@@ -1,0 +1,18 @@
+import printer.(println);
+
+[x]
+foo(#x) --> returned:Int32 __llvm__ {
+    store i32 $x, i32* %returned
+    ret i8* null
+}
+
+[x]
+bar(#x) --> returned:Int32 __llvm__ {
+    store $x, i32* %returned
+    ret i8* null
+}
+
+main() {
+    println(foo(#3));
+    println(bar("i32 4"));
+}

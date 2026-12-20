@@ -1,0 +1,14 @@
+import printer.(println);
+
+private Ok?() = true;
+
+[when Ok?()]
+enum Touchable (FOO);
+
+[when false]
+enum Untouchable (BAR);
+
+main() {
+    println(FOO);
+    println(BAR);
+}

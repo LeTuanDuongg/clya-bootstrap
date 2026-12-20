@@ -1,0 +1,13 @@
+import printer.(println);
+
+define foo;
+
+overload foo(x) = 0;
+overload foo(x:Bool) = 1;
+overload foo(x:Int32) = 2;
+
+main() {
+    var v = true;
+    println(foo(v) + 10*foo(true) + 100*foo(10));
+    return 0;
+}

@@ -1,29 +1,42 @@
-# Clya
+# NewClay
 
-Clya is a programming language project targeting C11 and self-hosting.
+[![Build and tests](https://github.com/LeTuanDuongg/newclay/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/LeTuanDuongg/newclay/actions/workflows/build.yml)
 
-## Stage 0
+NewClay maintains the original [Clay programming language](https://github.com/jckarter/clay)
+for modern C++17, LLVM, CMake and Python 3 toolchains. The compiler and
+standard library retain their upstream history, attribution and BSD license.
 
-The seed translates a small C-shaped dialect. Use `record` for a C struct
-tag, `proc` before a function declaration or definition and `let` before
-a local declaration. Integer and pointer types, expressions, control flow
-and C headers use C11 syntax. The seed translates tokens and delegates
-parsing and type checks to the host C compiler. Preprocessor directives,
-comments and literals are copied through.
+The separate Clya project targets a new language and C11 bootstrap.
+Bootstrap development is tracked in [LeTuanDuongg/clya-bootstrap](https://github.com/LeTuanDuongg/clya-bootstrap).
+
+## Project status
+
+The [v0.1-baseline tag](https://github.com/LeTuanDuongg/newclay/tree/v0.1-baseline)
+preserves the working compiler and standard library on modern Linux.
+The [baseline build](https://github.com/LeTuanDuongg/newclay/actions/runs/50556472354)
+passed all 424 original tests with Clang and LLVM 21.1.8 and CMake 4.5.1.
+
+Development happens on `main`. Use the baseline tag for a fixed comparison point.
+
+## Build and test
+
+[GitHub Actions](https://github.com/LeTuanDuongg/newclay/actions/workflows/build.yml)
+runs on pushes to `main` and supports manual runs. The
+[workflow](.github/workflows/build.yml) installs CMake, Ninja, Clang, LLVM
+development files, libclang development files and Python 3 on `ubuntu-latest`.
+
+The CI runner uses these commands from the repository root with Clang selected.
 
 ```sh
-cc -std=c11 seed/main.c -o clya
-./clya emit-c tests/smoke.clya > smoke.c
-cc -std=c11 smoke.c -o smoke
-./smoke
+cmake -B build -G Ninja -DCMAKE_CXX_STANDARD=17
+cmake --build build
+cmake --build build --target test
 ```
 
-The [bootstrap workflow](.github/workflows/bootstrap.yml) validates Stage 0
-with GCC and Clang. The compiler source is in `src/main.clya`, written in the same C-shaped
-dialect. CI uses the seed to build Stage 1, then builds Stages 2 and 3 and
-compares their generated C11 byte for byte. Every stage also compiles and
-runs all three smoke programs and checks invalid-input exits.
+The compiler is built at `build/compiler/clay`. Start with
+[Hello World](examples/hello.clay) or browse the [examples](examples/).
 
-This bootstrap implementation translates tokens. Parsing, type checking and
-native code generation are performed by the host C11 compiler. A native
-Clya parser, type propagation and semantic IR remain future work.
+## References
+
+- [Language reference](doc/language-reference.md) and [primitives](doc/primitives-reference.md) describe the inherited language.
+- [License](LICENSE.txt)

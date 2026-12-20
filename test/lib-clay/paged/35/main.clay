@@ -1,0 +1,19 @@
+import paged;
+import printer.(println);
+import data.strings.*;
+import data.vectors.*;
+
+main() {
+    paged.initializePaging("temppaged.data", 100*1000);
+
+    var v = paged.Vector[paged.String]();
+
+    for (i in range(5))
+        push(v, paged.String("Hello World"));
+
+    for (x in v)
+        println(x);
+
+    clear(v);
+    //paged.printPagingState();
+}

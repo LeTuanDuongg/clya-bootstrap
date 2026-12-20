@@ -1,0 +1,9 @@
+import printer.(println);
+import lambdas.*;
+
+main() {
+    var f = allocateObject( Function[[Int],[Int]](x => x + 10) );
+    for (x in range(10))
+        println(f^(x));
+    freeObject(f);
+}

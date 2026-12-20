@@ -1,0 +1,9 @@
+ExternalCodePointer[AttributeCCall, true, [Pointer[Int8]], [Int32]]
+
+VarArgsCCodePointer
+In = Pointer[Int8]
+Out = Int32
+
+CCodePointer
+In = Pointer[Int8]Pointer[Int8]
+Out = Pointer[Int8]

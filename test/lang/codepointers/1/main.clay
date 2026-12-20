@@ -1,0 +1,22 @@
+import printer.(println);
+import data.vectors.*;
+
+showCPType(callable, ..argTypes) {
+    var cp = makeCodePointer(callable, ..argTypes);
+    println(Type(cp));
+}
+
+makeCPType(Inputs, Outputs) {
+    return CodePointer[Inputs, Outputs];
+}
+
+main() {
+    var a = vector(1, 2, 3, 4, 5);
+
+    showCPType( index, Type(a), Int );
+    showCPType( clear, Type(a) );
+
+    println( makeCPType([Int, Bool], [Int]) );
+    println( makeCPType([], []) );
+    println( makeCPType([Int, Bool], [Bool, Int]) );
+}

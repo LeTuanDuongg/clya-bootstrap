@@ -1,0 +1,12 @@
+// #228
+// thanks to freenode:maw
+import printer.(println);
+import data.vectors.*;
+
+variant Node (Tree, Int);
+record Tree (nodes : Vector[Node]);
+
+main() {
+    var t = Tree(Vector[Node]());
+    println("ok");
+}

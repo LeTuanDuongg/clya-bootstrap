@@ -1,0 +1,10 @@
+[observed: 2]
+[observed loneliestNumbers: 2, 1]
+[observed: lemons]
+[observed: lemons]
+[observed call +(1, 2)..
+  ..returned 3]
+[observed call index({1, 2, 3}, 1)..
+  ..returned 2]
+[observed call (x -> { throw x; })(AnException())..
+  ..threw AnException()]

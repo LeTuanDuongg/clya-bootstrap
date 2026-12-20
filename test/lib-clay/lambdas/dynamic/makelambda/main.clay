@@ -1,0 +1,9 @@
+import printer.(println);
+import lambdas.*;
+
+main() {
+    var f = (..xs) -> (1, ..xs, true);
+    println(Type(makeFunction(f)));
+    println(Type(makeFunction(f, Int)));
+    println(Type(makeFunction(f, Int8, Int16)));
+}

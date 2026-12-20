@@ -1,0 +1,7 @@
+import core.arrays.*;
+import core.strings.*;
+
+alias StringRef = ArrayRef[Char];
+
+[S when ContiguousString?(S)]
+overload StringRef(s: S) : ArrayRef[Char] = ArrayRef(begin(s), end(s));

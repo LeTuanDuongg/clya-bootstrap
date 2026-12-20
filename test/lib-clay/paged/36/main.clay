@@ -1,0 +1,37 @@
+import paged.*;
+import printer.(println,printTo,print);
+
+record Address (
+    name : String,
+    email : String,
+    age : Int,
+);
+
+overload printTo(stream, x:Address) {
+    print("Address(",
+          "name=", x.name,
+          ", email=", x.email,
+          ", age=", x.age,
+          ")");
+}
+
+
+addToAddressBook() {
+    var addressBook = NamedVector[Address]("temp_addressbook.data");
+    for (i in range(3)) {
+        var a = Address(String("Foo"), String("Bar"), (i+1)*10);
+        push(addressBook, a);
+    }
+}
+
+showAddressBook() {
+    var addressBook = NamedVector[Address]("temp_addressbook.data");
+    for (a in addressBook)
+        println(a);
+}
+
+main() {
+    initializePaging("temppaged.data", 100*1000);
+    addToAddressBook();
+    showAddressBook();
+}

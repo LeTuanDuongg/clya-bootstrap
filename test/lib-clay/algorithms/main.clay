@@ -1,0 +1,33 @@
+import data.algorithms.(find,endsWith?,beginsWith?,split,concat,join);
+import printer.(println);
+import data.strings.*;
+import data.sequences.*;
+
+main() {
+    var a = array("", "foo", "foobar", "afoobarfoo");
+
+    // (seq, seq) - find, beginsWith?, endsWith?, split
+    for (x in a) {
+        for (y in a) {
+            println("find(", x, ", ", y, ") = ", find(x, y) - begin(x));
+            println("beginsWith?(", x, ", ", y, ") = ", beginsWith?(x, y));
+            println("endsWith?(", x, ", ", y, ") = ", endsWith?(x, y));
+            if (not empty?(y))
+                println("split(", x, ", ", y, ") = ", split(x, y));
+        }
+    }
+
+    // (seq, element) - find, split
+    ref s = back(a);
+    for (x in s) {
+        println("find(", s, ", ", x, ") = ", find(s, x) - begin(s));
+        println("split(", s, ", ", x, ") = ", split(s, x));
+    }
+	
+    println(concat(a));
+    println(join("", a));
+    println(join(".", a));
+    println(join('/', a));
+    println(join(0, array(array(1, 2), array(2, 3), array(3, 4))));
+    println(join(".", map(String, a)));
+}

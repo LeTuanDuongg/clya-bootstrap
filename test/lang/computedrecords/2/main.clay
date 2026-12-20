@@ -1,0 +1,37 @@
+import printer.(println);
+import data.vectors.*;
+
+
+//
+// Vectorized[R] is a type that is derived from the record type R.
+//
+// for each field (name,type) in R, there is a
+// corresponding field (name, Vector[type]) in Vectorized[R]
+//
+
+record Vectorized[R] = ..mapValues(vectorizeField, ..RecordFields(R));
+
+vectorizeField(field) {
+    var name, type = ..unpack(field);
+    return [name, Vector[type]];
+}
+
+
+
+//
+// testing code
+//
+
+record Point (
+    x : Int,
+    y : Int,
+);
+
+alias VPoint = Vectorized[Point];
+
+main() {
+    var a = VPoint();
+    pushAll(a.x, array(1, 2, 3));
+    pushAll(a.y, array(4, 5, 6));
+    println(a);
+}

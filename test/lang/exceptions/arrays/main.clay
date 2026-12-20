@@ -1,0 +1,29 @@
+import printer.(println);
+import test.memory2.*;
+
+main() {
+    verifyCanaryLevel(() => {
+        println("testing array construction");
+        throwAfter(3);
+        var a = array(Canary(), Canary(), Canary(), Canary());
+    });
+    verifyCanaryLevel(() => {
+        println("testing array copy");
+        var a = array(..replicateValue(Canary(), #5));
+        throwAfter(3);
+        var b = a;
+    });
+    verifyCanaryLevel(() => {
+        println("testing array move");
+        var a = array(..replicateValue(Canary(), #5));
+        throwAfter(3);
+        var b = move(a);
+    });
+    verifyCanaryLevel(() => {
+        println("testing array destroy/reset");
+        var a = array(..replicateValue(Canary(), #5));
+        destroy(a);
+        throwAfter(3);
+        resetUnsafe(a);
+    });
+}

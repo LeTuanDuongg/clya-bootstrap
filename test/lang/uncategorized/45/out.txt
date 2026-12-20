@@ -1,0 +1,1 @@
+PtrTuple[Static["foo"], Static["bar"], Int32]

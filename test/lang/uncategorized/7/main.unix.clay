@@ -1,0 +1,10 @@
+import libc;
+
+main() {
+    var s = "Hello World!\n";
+
+    libc.fwrite(RawPointer(cstring(s)), SizeT(1), size(s), libc.stdout);
+
+    var f = libc.fdopen(1, cstring("w"));
+    libc.fwrite(RawPointer(cstring(s)), SizeT(1), size(s), f);
+}

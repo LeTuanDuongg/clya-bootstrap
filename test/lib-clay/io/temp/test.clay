@@ -1,0 +1,11 @@
+import io.temp.(tempDirectory);
+import io.filesystem.(pathExists?);
+
+import test.*;
+
+main() = testMain(
+    TestSuite("io.temp", array(
+        TestCase("tempDirectory", -> {
+            expectTrue(pathExists?(tempDirectory()));
+        }),
+    )));

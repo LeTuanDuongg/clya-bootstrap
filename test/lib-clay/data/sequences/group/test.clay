@@ -1,0 +1,97 @@
+import 
+    test.*,
+    test.module.*,
+    data.sequences.*,
+    data.strings.encodings.utf8.*,
+    data.strings.*;
+
+TEST_iterator_only_sequences() {
+    var ustr = grouped(UTF8("abc123!!!"), 3);
+    var iter = iterator(ustr);
+
+    var v = nextValue(iter);
+
+    expectTrue(hasValue?(v));
+    expectSequence(getValue(v),
+        UniChar('a'), UniChar('b'), UniChar('c')
+    );
+
+    v = nextValue(iter);
+
+    expectTrue(hasValue?(v));
+    expectSequence(getValue(v),
+        UniChar('1'), UniChar('2'), UniChar('3')
+    );
+
+    v = nextValue(iter);
+
+    expectTrue(hasValue?(v));
+    expectSequence(getValue(v),
+        UniChar('!'), UniChar('!'), UniChar('!')
+    );
+
+    v = nextValue(iter);
+
+    expectFalse(hasValue?(v));
+}
+
+TEST_random_access_coordinate_sequences() {
+    var str = grouped(String("abc123!!!"), 3);
+    var iter = iterator(str);
+
+    var v = nextValue(iter);
+
+    expectTrue(hasValue?(v));
+    expectSequence(getValue(v),
+        'a', 'b', 'c'
+    );
+
+    v = nextValue(iter);
+
+    expectTrue(hasValue?(v));
+    expectSequence(getValue(v),
+        '1', '2', '3'
+    );
+
+    v = nextValue(iter);
+
+    expectTrue(hasValue?(v));
+    expectSequence(getValue(v),
+        '!', '!', '!'
+    );
+
+    v = nextValue(iter);
+
+    expectFalse(hasValue?(v));
+
+    expectSequence(str[0],
+        'a', 'b', 'c'
+    );
+    expectSequence(str[1],
+        '1', '2', '3'
+    );
+    expectSequence(str[2],
+        '!', '!', '!'
+    );
+
+    str[2][1] = '?';
+
+    expectSequence(str[2],
+        '!', '?', '!'
+    );
+
+    expectTrue(
+        begin(str) + size(str) == end(str)
+    );
+    expectTrue(
+        end(str) - begin(str) == size(str)
+    );
+    expectTrue(end(str) > begin(str));
+    expectFalse(end(str) < begin(str));
+    expectFalse(end(str) == begin(str));
+    expectFalse(begin(str) > begin(str));
+    expectFalse(begin(str) < begin(str));
+    expectTrue(begin(str) == begin(str));
+}
+
+private main() = testMainModule();

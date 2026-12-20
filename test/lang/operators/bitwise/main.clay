@@ -1,0 +1,7 @@
+import printer.formatter.*;
+import printer.(println);
+
+main() {
+    println(hex(bitrol(0x12345678u, 4)));
+    println(hex(bitror(0x12345678u, 4)));
+}

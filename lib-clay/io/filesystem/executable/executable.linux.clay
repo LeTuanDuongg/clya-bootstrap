@@ -1,0 +1,3 @@
+import io.filesystem.platform.*;
+
+pathToExecutable() = readLinkImpl(CStringRef("/proc/self/exe"));

@@ -1,0 +1,5 @@
+import __primitives__.(usuallyEquals);
+
+forceinline likely(x:Bool) : Bool = usuallyEquals(x, #true);
+
+forceinline unlikely(x:Bool) : Bool = usuallyEquals(x, #false);

@@ -1,0 +1,19 @@
+import 
+	test.*,
+	test.module.*;
+
+record MySequenceWithoutSize ();
+record MyAnotherSequenceWithoutSize ();
+
+record DummyIterator ();
+
+overload iterator(s: MySequenceWithoutSize) = DummyIterator();
+overload iterator(s: MyAnotherSequenceWithoutSize) = DummyIterator();
+
+overload nextValue(iter: DummyIterator): Maybe[Int] = nothing(Int);
+
+TEST_testEqualsOnSequencesWithoutSize() {
+    expectEqual(MySequenceWithoutSize(), MyAnotherSequenceWithoutSize());
+}
+
+private main() = testMainModule();

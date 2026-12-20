@@ -1,0 +1,56 @@
+making deque d1
+copying deque d2
+lengthening deque d2
+shortening deque d2
+deque d2 leaving scope
+making deque d3 with exception
+copying deque d4 with exception
+pushing onto deque d1
+pushing onto deque d1 with throw
+popping from deque d1
+popping from deque d1 shouldn't throw
+pushing onto front of deque d1
+pushing onto front of deque d1 with throw
+popping from front of deque d1
+popping from front of deque d1 shouldn't throw
+making deque d5
+making deque d6
+d1 assign longer
+d1 assign shorter
+d5, d6 leaving scope
+moving d1 to d7
+clearing d7
+making deque d8
+removing from d8 front
+removing from d8 back
+removing from d8 front half
+removing from d8 back half
+removing from d8 entire range
+making deque d9
+removing from d9 front range
+removing from d9 back range
+removing from d9 front half range
+removing from d9 back half range
+inserting into d9 front
+inserting into d9 back
+inserting into d9 front half
+inserting into d9 back half
+making deque d10
+inserting d10 into d9 front
+inserting d10 into d9 back
+inserting d10 into d9 front half sequence
+inserting d10 into d9 back half sequence
+making deque d11
+copying d12 from d11
+inserting into d12 front half with throw
+copying d13 from d11
+inserting into d13 front half with throw
+copying d14 from d11
+inserting into d14 front half sequence with throw
+copying d15 from d11
+inserting into d15 back half sequence with throw
+copying d16 from d11
+pushing sequence onto deque d16 with throw
+copying d17 from d11
+pushing sequence onto front of deque d17 with throw
+d1, d7, d8, d9, d10, d11 leaving scope

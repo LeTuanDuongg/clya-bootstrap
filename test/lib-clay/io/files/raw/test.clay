@@ -1,0 +1,17 @@
+import 
+    io.files.raw.*,
+    io.streams.*,
+    test.*,
+    test.module.*;
+
+TEST_Stream_RawFile() {
+    expectTrue(InputStream?(RawFile));
+    expectTrue(OutputStream?(RawFile));
+}
+
+TEST_Stream_RawFilePointer() {
+    expectTrue(InputStream?(RawFilePointer));
+    expectTrue(OutputStream?(RawFilePointer));
+}
+
+private main() = testMainModule();

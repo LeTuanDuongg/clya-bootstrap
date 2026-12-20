@@ -1,0 +1,106 @@
+Testing test test suite:
+  should pass: passed
+  should fail:
+    `false` is expected to be true but isn't
+
+    `true` is expected to be false but isn't
+
+    `3` is expected to equal 1i but is 3i
+
+    `1, 2` are expected to equal:
+      1i, 3i
+    but are:
+      1i, 2i
+
+    `1, 2, 3` are expected to equal:
+      1i, 3i
+    but are:
+      1i, 2i, 3i
+
+    `add` isn't callable with the expected argument types:
+      Int32, String
+
+    `++` shouldn't be callable with the expected argument types:
+      String, String
+
+    `iter` is expected to contain:
+      1i
+      3i
+      5i
+      7i
+      11i
+    but contains:
+      2i
+      3i
+      5i
+      7i
+      11i
+
+    `iter` is expected to contain:
+      2i
+      3i
+      5i
+      7i
+      9i
+    but contains:
+      2i
+      3i
+      5i
+      7i
+      11i
+
+    `iter` is expected to contain:
+      2i
+      3i
+      5i
+      7i
+    but contains:
+      2i
+      3i
+      5i
+      7i
+      11i
+
+    `iter` is expected to contain:
+      2i
+      3i
+      5i
+      7i
+      11i
+      13i
+    but contains:
+      2i
+      3i
+      5i
+      7i
+      11i
+
+    `throwDouble` is expected to throw exception of type Int32 but throws 7
+
+    `throwNothing` is expected to throw exception of type Int32 but doesn't throw
+
+    `throwInt` is expected to throw 6 but throws 7
+
+    `throwNothing` is expected to throw 6 but doesn't throw
+    -- FAILED
+  should fail by throwing uncaught exception:
+    `false` is expected to be true but isn't
+
+    uncaught exception:
+      7
+    -- FAILED
+  (xfail) should pass:
+    -- FIXED (should clear xfail flag)
+  (xfail) should fail:
+    `false` is expected to be true but isn't
+  required:
+    `false` is expected to be true but isn't
+
+    required expectation did not pass
+    -- FAILED
+  ifPasses:
+    `false` is expected to be true but isn't
+    -- FAILED
+-- test test suite: 14 expectations passed; 20 failed (1 xfail)
+Overall: 14 expectations passed; 20 failed (1 xfail)
+TESTS FAILED

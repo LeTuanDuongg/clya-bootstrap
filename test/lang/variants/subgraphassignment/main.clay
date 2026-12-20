@@ -1,0 +1,17 @@
+import printer.(println);
+import sharedpointers.*;
+
+variant Tree (Branch, Leaf);
+
+record Branch(left:SharedPointer[Tree], right:SharedPointer[Tree]);
+record Leaf(value:Int);
+
+[T when VariantMember?(Tree, T)]
+alias overload Branch(l:T, r:T)
+    = Branch(new(Tree(l)), new(Tree(r)));
+
+main() {
+    var tree = Tree(Branch(Leaf(1), Leaf(2)));
+    tree = variantAs(tree, Branch).left^;
+    println(tree);
+}

@@ -1,0 +1,22 @@
+import printer.(println);
+import data.strings.*;
+import data.sequences.operators.*;
+import test.*;
+
+main() = testMain(TestSuite("string literals", array(
+        TestCase("stringLiteralByteSlice", -> {
+            var foo = stringLiteralByteSlice("foobar", #0, #3);
+            var bar = stringLiteralByteSlice("foobar", #3, #6);
+            expectEqual("foo", foo);
+            expectEqual("bar", bar);
+            expectEqual("foobar", foo ++ bar);
+        }),
+        TestCase("stringTableConstant", -> {
+            // using StringLiteralRef to test stringTableConstant
+            expectEqual('a', StringLiteralRef("abcdefgh")[0]);
+            expectEqual('a', StringLiteralRef("abcd")[0]);
+            expectEqual('a', Char(unwrapStatic(#Int(StringLiteralRef("abcdefgh")[0]))));
+            expectEqual('a', Char(unwrapStatic(#Int(StringLiteralRef("abcd")[0]))));
+        }),
+    )));
+

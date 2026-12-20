@@ -1,0 +1,82 @@
+import
+    test.*,
+    data.vectors.*,
+    data.strings.*,
+    core.types.*,
+    numbers.parser.*,
+    parsing.combinators.strings.*,
+    parsing.combinators.wrapper.*,
+    printer.*;
+
+var digit = condition(c -> (c >= '0') and (c <= '9'));
+var number = modify(x -> parse(Int, x), oneOrMore(digit));
+
+// (strict, opt)
+define makeSeparatedListParser;
+overload makeSeparatedListParser(#false, #false) {
+    return separatedList('.', number);
+}
+overload makeSeparatedListParser(#true, #false) {
+    return separatedListStrict('.', number);
+}
+overload makeSeparatedListParser(#false, #true) {
+    return optSeparatedList('.', number);
+}
+overload makeSeparatedListParser(#true, #true) {
+    return optSeparatedListStrict('.', number);
+}
+
+[strict, opt]
+testSeparatedListNotEmpty(#strict, #opt) {
+    var p = makeSeparatedListParser(#strict, #opt);
+    var s = String("1.12.xy");
+    var input = iterator(s);
+    var r = require(p(input));
+    var expected = vector(1, 12);
+    expectEqual(expected, r);
+    if (strict) {
+        expectEqual(String(".xy"), String(input));
+    } else {
+        expectEqual(String("xy"), String(input));
+    }
+}
+
+[strict, opt]
+testSeparatedListEmpty(#strict, #opt) {
+    var p = makeSeparatedListParser(#strict, #opt);
+    var s = String("invalid");
+    var input = iterator(s);
+    if (opt) {
+        var r = require(p(input));
+        var expected = Vector[Int]();
+        expectEqual(expected, r);
+    } else {
+        expectTrue(nothing?(p(input)));
+    }
+    expectEqual(String("invalid"), String(input));
+}
+
+[strict, opt]
+testSeparatedList(#strict, #opt) {
+    testSeparatedListNotEmpty(#strict, #opt);
+    testSeparatedListEmpty(#strict, #opt);
+}
+
+testSuite() =
+    TestSuite("parsing.combinators.generic", array(
+        TestCase("separatedList", -> {
+            testSeparatedList(#false, #false);
+        }),
+        TestCase("separatedListStrict", -> {
+            testSeparatedList(#true, #false);
+        }),
+        TestCase("optSeparatedList", -> {
+            testSeparatedList(#false, #true);
+        }),
+        TestCase("optSeparatedListStrict", -> {
+            testSeparatedList(#true, #true);
+        }),
+    ));
+
+
+main() = testMain(testSuite());

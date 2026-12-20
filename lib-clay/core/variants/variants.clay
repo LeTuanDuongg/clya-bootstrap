@@ -1,0 +1,301 @@
+import __operators__;
+
+
+/// @section  VariantRepr 
+
+record VariantRepr[..T] (
+    tag : Int,
+    data : Union[..T],
+);
+
+[V when Variant?(V)]
+overload __operators__.variantReprType(#V) = VariantRepr[..VariantMembers(V)];
+
+
+/// @section  VariantMember?, VariantMembers 
+
+[V,M when Variant?(V)]
+VariantMember?(#V, #M) =
+    VariantMemberIndex(V, M) < VariantMemberCount(V);
+
+
+/// @section  construct from value of member type 
+
+[V when Variant?(V)]
+variantRepr(ref v:V) = ref bitcast(__operators__.variantReprType(Type(v)), v);
+
+[V,T when Variant?(V) and VariantMember?(V, T)]
+alias initializeVariant(#V, x:T) --> returned:V {
+    ref repr = variantRepr(returned);
+    alias index = Int(VariantMemberIndex(V, T));
+    repr.tag <-- index;
+    staticIndex(repr.data, #index) <-- x;
+}
+
+[V,T when Variant?(V) and VariantMember?(V, T)]
+alias overload V(x:T) = initializeVariant(V, x);
+
+[V,T,..AA when Variant?(V) and Type?(T) and VariantMember?(V, T) and CallDefined?(T, ..AA)]
+alias overload V(#T, ..args:AA) = V(T(..args));
+
+private abortInvalidTag(tag:Int) {
+    errorWithPrintfNoThrow("invalid variant, tag = %d", tag);
+}
+
+
+[V when Variant?(V) and not BitwiseCopiedType?(V)]
+overload V(src:V) --> returned:V {
+    ref destRepr = variantRepr(returned);
+    ref srcRepr = variantRepr(src);
+    var tag = srcRepr.tag;
+    destRepr.tag = tag;
+    ref destData = destRepr.data;
+    ref srcData = srcRepr.data;
+    alias n = Int(VariantMemberCount(V));
+    ..for (i in staticIntegers(#n)) {
+        if (tag == unwrapStatic(i)) {
+            ref dest = staticIndex(destData, i);
+            ref src = staticIndex(srcData, i);
+            dest <-- src;
+            goto end;
+        }
+    }
+    abortInvalidTag(tag);
+    end:
+}
+
+[V when Variant?(V) and not (BitwiseMovedType?(V) and ResetDoesNothingType?(V))]
+forceinline overload V(rvalue src:V) = move(src);
+
+
+
+/// @section  moveUnsafe, resetUnsafe 
+
+[V when Variant?(V) and not BitwiseMovedType?(V)]
+overload moveUnsafe(src:V) --> returned:V {
+    ref destRepr = variantRepr(returned);
+    ref srcRepr = variantRepr(src);
+    var tag = srcRepr.tag;
+    destRepr.tag = tag;
+    ref destData = destRepr.data;
+    ref srcData = srcRepr.data;
+    alias n = Int(VariantMemberCount(V));
+    ..for (i in staticIntegers(#n)) {
+        if (tag == unwrapStatic(i)) {
+            ref dest = staticIndex(destData, i);
+            ref src = staticIndex(srcData, i);
+            dest <-- moveUnsafe(src);
+            goto end;
+        }
+    }
+    abortInvalidTag(tag);
+    end:
+}
+
+[V when Variant?(V) and not ResetDoesNothingType?(V)]
+forceinline overload resetUnsafe(x:V) : {
+    ref repr = variantRepr(x);
+    repr.tag = 0;
+    resetUnsafe(staticIndex(repr.data, #0));
+}
+
+
+
+/// @section  assign 
+
+[V when Variant?(V) and not BitwiseAssignedType?(V)]
+overload assign(ref dest:V, ref src:V) : {
+    ref destRepr = variantRepr(dest);
+    ref srcRepr = variantRepr(src);
+    var tag = destRepr.tag;
+    if (tag != srcRepr.tag) {
+        if (@dest == @src)
+            return;
+        var temp = moveUnsafe(dest);
+        try {
+            dest <-- src;
+        } catch (ex) {
+            dest <-- move(temp);
+            throw ex;
+        }
+        return;
+    }
+    ref destData = destRepr.data;
+    ref srcData = srcRepr.data;
+    alias n = Int(VariantMemberCount(V));
+    ..for (i in staticIntegers(#n)) {
+        if (tag == unwrapStatic(i)) {
+            ref dest2 = staticIndex(destData, i);
+            ref src2 = staticIndex(srcData, i);
+            assign(dest2, src2);
+            goto end;
+        }
+    }
+    abortInvalidTag(tag);
+    end :
+}
+
+
+
+/// @section  destroy 
+
+[V when Variant?(V) and not DestroyDoesNothingType?(V)]
+overload destroy(x:V) : {
+    ref repr = variantRepr(x);
+    var tag = repr.tag;
+    ref data = repr.data;
+    alias n = Int(VariantMemberCount(V));
+    ..for (i in staticIntegers(#n)) {
+        if (tag == unwrapStatic(i)) {
+            ref dest = staticIndex(data, i);
+            destroy(dest);
+            return;
+        }
+    }
+    abortInvalidTag(tag);
+}
+
+
+
+/// @section  equals? 
+
+[V when Variant?(V)]
+overload equals?(a:V, b:V) : Bool {
+    ref aRepr, bRepr = variantRepr(a), variantRepr(b);
+    var tag = aRepr.tag;
+    if (tag != bRepr.tag)
+        return false;
+    ref aData, bData = aRepr.data, bRepr.data;
+    alias n = Int(VariantMemberCount(V));
+    ..for (i in staticIntegers(#n)) {
+        if (tag == unwrapStatic(i))
+            return staticIndex(aData, i) == staticIndex(bData, i);
+    }
+    abortInvalidTag(tag);
+    return false;
+}
+
+
+
+/// @section  variantIs? 
+
+[V,T when Variant?(V) and VariantMember?(V, T)]
+forceinline variantIs?(x:V, #T) : Bool {
+    ref repr = variantRepr(x);
+    alias index = Int(VariantMemberIndex(V, T));
+    return repr.tag == index;
+}
+
+
+
+/// @section  variantAs 
+
+define variantAs private overload;
+
+[V,T when Variant?(V) and VariantMember?(V, T)]
+forceinline overload variantAs(ref x:V, #T) {
+    ref repr = variantRepr(x);
+    alias index = Int(VariantMemberIndex(V, T));
+    assert(repr.tag == index, "invalid cast");
+    return ref staticIndex(repr.data, #index);
+}
+
+[V,T when Variant?(V) and VariantMember?(V, T)]
+forceinline overload variantAs(rvalue x:V, #T) {
+    return move(variantAs(x, T));
+}
+
+
+
+/// @section  variantAsPtr - test and unbox in one operation 
+
+[V,T when Variant?(V) and VariantMember?(V,T)]
+forceinline variantAsPtr(x:V, #T) {
+    ref repr = variantRepr(x);
+    alias index = Int(VariantMemberIndex(V, T));
+    if (repr.tag == index)
+        return @staticIndex(repr.data, #index);
+    else
+        return null(T);
+}
+
+
+
+/// @section  variantTag 
+
+[V when Variant?(V)]
+forceinline variantTag(x:V) = variantRepr(x).tag;
+
+
+/// @section  dispatch operators 
+
+[V when Variant?(V)]
+forceinline overload __operators__.DispatchTagCount(#V) =
+    countValues(..VariantMembers(V));
+
+[V when Variant?(V)]
+forceinline overload __operators__.dispatchTag(x:V) = variantRepr(x).tag;
+
+[V,i when Variant?(V)]
+forceinline overload __operators__.dispatchIndex(x:V, #i) =
+    ref staticIndex(variantRepr(x).data, #i);
+
+[V]
+forceinline overload __operators__.invalidDispatch(x:V) {
+    errorWithPrintfNoThrow(
+        stringLiteralConcat("invalid ", StaticName(V), ", tag = %d"),
+        __operators__.dispatchTag(x));
+}
+
+
+/// @section  variant matching 
+
+private define matchValue;
+[T]
+forceinline overload matchValue(forward x:T, forward f, forward ..fs)
+    = forward ..matchValue(x, ..fs);
+[T, F when CallDefined?(call, F, T)]
+forceinline overload matchValue(forward x:T, forward f:F, forward ..fs)
+    = forward ..f(x);
+
+forceinline match(forward v, forward ..fs) = forward ..matchValue(*v, ..fs);
+
+
+/// @section  VariantRef tagged pointer 
+
+[V when Variant?(V)]
+record VariantRef[V] = tag:Int, data:Pointer[Union[..VariantMembers(V)]];
+
+[V]
+overload VariantRef[V]();
+
+[V]
+forceinline overload VariantRef[V](ref v:V) {
+    ref repr = variantRepr(v);
+    return VariantRef[V](repr.tag, @repr.data);
+}
+
+[V]
+forceinline overload VariantRef(ref v:V) = VariantRef[V](v);
+
+[V, T when VariantMember?(V, T)]
+forceinline overload VariantRef[V](ref v:T) {
+    alias DataPointer = Pointer[Union[..VariantMembers(V)]];
+    return VariantRef[V](Int(VariantMemberIndex(V, T)), DataPointer(@v));
+}
+
+[V]
+forceinline overload __operators__.DispatchTagCount(#VariantRef[V]) =
+    __operators__.DispatchTagCount(V);
+[V]
+forceinline overload __operators__.dispatchTag(vr:VariantRef[V]) = vr.tag;
+[V, i]
+forceinline overload __operators__.dispatchIndex(vr:VariantRef[V], #i) =
+    ref staticIndex(vr.data^, #i);
+
+
+/// @section  MemberTypeName 
+
+private alias TypeName(x) = StringLiteralRef(StaticName(Type(x)));
+
+MemberTypeName(v) = TypeName(*v);

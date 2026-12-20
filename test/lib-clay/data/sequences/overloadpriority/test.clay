@@ -1,0 +1,20 @@
+import 
+	test.*,
+	test.module.*;
+
+record MySequenceForPrecedence (
+    i: Int,
+);
+    
+record MyIteratorForPrecedence();
+
+overload iterator(seq: MySequenceForPrecedence) = MyIteratorForPrecedence();
+
+overload nextValue(iter: MyIteratorForPrecedence) = nothing(Int);
+
+TEST_testSequenceEqualsHigherThatRecordPrecedence() {
+    // if 'equal?' from records has higher precedence, this test fails
+    expectEqual(MySequenceForPrecedence(1), MySequenceForPrecedence(2));
+}
+
+private main() = testMainModule();

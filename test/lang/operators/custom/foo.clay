@@ -1,0 +1,5 @@
+import printer.(println);
+
+define (~~);
+
+overload (~~)(a, b) { println("~~"); }

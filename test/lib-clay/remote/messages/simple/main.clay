@@ -1,0 +1,27 @@
+import remote.messages.*;
+import commandline.dispatch.*;
+import libc;
+import printer.(printlnTo);
+import io.files.*;
+import data.sequences.*;
+
+main() = dispatchMain(client, server);
+
+hello() {
+    printlnTo(stderr, "Hello from Server!");
+}
+
+client(args) {
+    remoteMessage(stdout, hello);
+    remoteMessage(stdout, () => { printlnTo(stderr, "Hello from Lambda!"); });
+    remoteMessage(stdout, bullet => {
+        printlnTo(stderr, "arguments from client:");
+        for (arg in args)
+            printlnTo(stderr, bullet, " ", arg);
+    }, "*");
+    remoteMessage(stdout, () => { libc.exit(0); });
+}
+
+server(args) {
+    answerLoop(stdin);
+}

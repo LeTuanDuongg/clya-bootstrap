@@ -1,0 +1,7 @@
+foo(forward ..args) --> returned:Char {
+    ref value = nthValue(#1, ..args);
+}
+
+main() {
+    foo(1, "2");
+}

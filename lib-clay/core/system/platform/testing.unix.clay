@@ -1,0 +1,2 @@
+Windows?() : Bool = false;
+Unix?() : Bool = true;

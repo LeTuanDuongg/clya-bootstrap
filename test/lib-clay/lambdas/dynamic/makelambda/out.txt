@@ -1,0 +1,3 @@
+Function[[], [Int32, Bool]]
+Function[[Int32], [Int32, Int32, Bool]]
+Function[[Int8, Int16], [Int32, Int8, Int16, Bool]]

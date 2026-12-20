@@ -1,0 +1,24 @@
+
+import printer.(println);
+import lambdas.*;
+import data.vectors.*;
+
+multiplier(f) = (x => x*f);
+
+plus2(x) = x + 2;
+plus3(x) = x + 3;
+
+makeFuncs() {
+    var double = multiplier(2);
+    var triple = multiplier(3);
+
+    alias F = Function[[Int], [Int]];
+
+    return vector(F(double), F(triple), F(plus2), F(plus3));
+}
+
+main() {
+    var funcs = makeFuncs();
+    for (f in funcs)
+        println(f(10));
+}

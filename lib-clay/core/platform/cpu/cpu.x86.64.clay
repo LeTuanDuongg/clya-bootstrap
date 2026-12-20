@@ -1,0 +1,7 @@
+import core.platform.symbols.(X86_64, X86);
+
+alias CPU = X86_64;
+alias CPUFamily = X86;
+
+alias CPUString = "x86";
+alias CPUBits = 64;

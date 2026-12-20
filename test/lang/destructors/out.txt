@@ -1,0 +1,2 @@
+destroying 5
+destroyed? true

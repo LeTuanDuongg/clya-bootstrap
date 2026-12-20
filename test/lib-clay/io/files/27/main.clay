@@ -1,0 +1,30 @@
+import printer.(println,print,printlnTo);
+import io.files.*;
+import io.streams.(readLine, flush);
+
+main() {
+    { 
+        println("Creating..");
+        var f = File("tempfile.txt", CREATE);
+        printlnTo(f, "Hello World");
+        flush(f);
+    }
+    {
+        println("Appending..");
+        var g = File("tempfile.txt", APPEND);
+        printlnTo(g, "Hello World!");
+        flush(g);
+    }
+    {
+        println("Reading..");
+        var f = File("tempfile.txt", READ);
+        var i = 1;
+        while (true) {
+            var s = readLine(f);
+            if (empty?(s))
+                break;
+            print(i, ") ", s);
+            i +: 1;
+        }
+    }
+}
