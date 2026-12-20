@@ -19,5 +19,11 @@ cc -std=c11 smoke.c -o smoke
 ```
 
 The [bootstrap workflow](.github/workflows/bootstrap.yml) validates Stage 0
-with GCC and Clang. The next milestone introduces the compiler in Clya.
-Once it can compile itself, CI will compare the C11 output of Stages 2 and 3.
+with GCC and Clang. The compiler source is in `src/main.clya`, written in the same C-shaped
+dialect. CI uses the seed to build Stage 1, then builds Stages 2 and 3 and
+compares their generated C11 byte for byte. Every stage also compiles and
+runs all three smoke programs and checks invalid-input exits.
+
+This bootstrap implementation translates tokens. Parsing, type checking and
+native code generation are performed by the host C11 compiler. A native
+Clya parser, type propagation and semantic IR remain future work.

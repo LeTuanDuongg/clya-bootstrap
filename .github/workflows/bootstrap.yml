@@ -56,8 +56,24 @@ jobs:
           for stage in 1 2 3; do
             target="build/clya-stage$stage"
             "$predecessor" emit-c src/main.clya > "$target.c"
-            "$CC" -std=c11 -pedantic-errors "$target.c" -o "$target"
+            "$CC" -std=c11 -pedantic-errors -Wall -Wextra -Werror "$target.c" -o "$target"
             predecessor="$target"
           done
           cmp build/clya-stage2.c build/clya-stage3.c
           sha256sum build/clya-stage2.c build/clya-stage3.c
+      - name: Verify every compiler stage on smoke programs
+        if: steps.source.outputs.present == 'true'
+        run: |
+          for stage in 1 2 3; do
+            for name in smoke pointers ffi; do
+              stem="build/stage$stage-$name"
+              "build/clya-stage$stage" emit-c "tests/$name.clya" > "$stem.c"
+              cmp "build/$name.c" "$stem.c"
+              "$CC" -std=c11 -pedantic-errors -Wall -Wextra -Werror "$stem.c" -o "$stem"
+              "$stem" > "$stem.txt"
+              diff -u "build/$name.txt" "$stem.txt"
+            done
+            if "build/clya-stage$stage" emit-c build/invalid.clya > /dev/null; then exit 1; fi
+            if "build/clya-stage$stage" emit-c build/missing.clya > /dev/null; then exit 1; fi
+            if "build/clya-stage$stage"; then exit 1; fi
+          done
