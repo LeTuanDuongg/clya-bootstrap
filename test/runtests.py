@@ -56,15 +56,15 @@ def getClayCompiler(opt) :
     buildPath = ["..", "build", "compiler"]
     clayexe = None
     if sys.platform == "win32" :
-        clayexe = "clay.exe"
+        clayexe = "clya.exe"
     else :
-        clayexe = "clay"
+        clayexe = "clya"
 
     compiler = os.path.join(opt.testRoot, *(buildPath + [clayexe]))
     if not os.path.exists(compiler) :
         compiler = which(clayexe)
         if compiler is None:
-            print("could not find the clay compiler")
+            print("could not find the clya compiler")
             sys.exit(1)
     return compiler
 
@@ -75,7 +75,7 @@ def getClayCompiler(opt) :
 #
 
 def getClayPlatform(opt):
-    with tempfile.NamedTemporaryFile(mode='w', suffix='.clay', delete=False) as platformclay:
+    with tempfile.NamedTemporaryFile(mode='w', suffix='.clya', delete=False) as platformclay:
         print('import core.platform.(OSString, OSFamilyString, CPUString, CPUBits);', file=platformclay)
         print('import printer.(println);', file=platformclay)
         print('main() {', file=platformclay)
@@ -227,8 +227,8 @@ class TestCase(object):
         TestCase.allCases.append(self)
         self.testfile = testfile
 
-    def cmdline(self, clay) :
-        r = [clay, "-I" + self.path, "-o", "test.exe", "-Dtest.minimal"] + self.opt.testBuildFlags + self.buildflags + [self.testfile]
+    def cmdline(self, clya) :
+        r = [clya, "-I" + self.path, "-o", "test.exe", "-Dtest.minimal"] + self.opt.testBuildFlags + self.buildflags + [self.testfile]
         return r
 
     def pre_build(self) :
@@ -386,10 +386,10 @@ class TestDisabledCase(TestCase):
 #
 
 def findTestCase(opt, folder, base = None):
-    testPath = fileForPlatform(opt, folder, "test", "clay")
-    mainPath = fileForPlatform(opt, folder, "main", "clay")
-    testDisabledPath = fileForPlatform(opt, folder, "test-disabled", "clay")
-    mainDisabledPath = fileForPlatform(opt, folder, "main-disabled", "clay")
+    testPath = fileForPlatform(opt, folder, "test", "clya")
+    mainPath = fileForPlatform(opt, folder, "main", "clya")
+    testDisabledPath = fileForPlatform(opt, folder, "test-disabled", "clya")
+    mainDisabledPath = fileForPlatform(opt, folder, "main-disabled", "clya")
     if os.path.isfile(testPath):
         TestModuleCase(opt, folder, testPath, base)
     elif os.path.isfile(testDisabledPath):
@@ -471,7 +471,7 @@ def runTests(opt):
 def main() :
     opt = TestOptions()
 
-    argp = argparse.ArgumentParser(description="Run the Clay test suite.")
+    argp = argparse.ArgumentParser(description="Run the Clya test suite.")
     argp.add_argument("-I",
         metavar="path",
         dest='libClayPaths',
@@ -485,10 +485,10 @@ def main() :
         metavar="cpu-vendor-os",
         dest='target',
         help="Specifies the target triple to build for.")
-    argp.add_argument("--clay",
+    argp.add_argument("--clya",
         metavar="path",
         dest='clayCompiler',
-        help="Use the specified clay compiler (defaults to clay on path, or in build dir).")
+        help="Use the specified clya compiler (defaults to clya on path, or in build dir).")
     argp.add_argument("--buildflags",
         nargs='+',
         metavar="flags",

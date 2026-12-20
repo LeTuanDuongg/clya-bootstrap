@@ -1,8 +1,8 @@
 
 all : clay_nbody.exe c_nbody.exe cpp_nbody.exe
 
-clay_nbody.exe : nbody.clay
-	clay -no-exceptions -o clay_nbody.exe nbody.clay -lm
+clay_nbody.exe : nbody.clya
+	clya -no-exceptions -o clay_nbody.exe nbody.clya -lm
 
 c_nbody.exe : nbody.c
 	clang -O3 -o c_nbody.exe nbody.c

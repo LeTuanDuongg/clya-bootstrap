@@ -29,5 +29,5 @@ main() {
     var d = mapped(copy, c);
     f( d );
 
-    f( lines(File("main.clay")) );
+    f( lines(File("main.clya")) );
 }

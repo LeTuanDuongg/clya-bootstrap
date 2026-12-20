@@ -10,7 +10,7 @@
 		1D60589F0D05DD5A006BFB54 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1D30AB110D05D00D00671497 /* Foundation.framework */; };
 		1DF5F4E00D08C38300B7A737 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1DF5F4DF0D08C38300B7A737 /* UIKit.framework */; };
 		288765A50DF7441C002DB57D /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 288765A40DF7441C002DB57D /* CoreGraphics.framework */; };
-		D851B1A4127945ED00C08AC9 /* main.clay in Sources */ = {isa = PBXBuildFile; fileRef = D851B18C127943E300C08AC9 /* main.clay */; };
+		D851B1A4127945ED00C08AC9 /* main.clya in Sources */ = {isa = PBXBuildFile; fileRef = D851B18C127943E300C08AC9 /* main.clya */; };
 		D851B26612794D4D00C08AC9 /* MainWindow.xib in Resources */ = {isa = PBXBuildFile; fileRef = D851B26512794D4D00C08AC9 /* MainWindow.xib */; };
 		D851B26912794E7D00C08AC9 /* ___PROJECTNAMEASIDENTIFIER___ViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = D851B26812794E7D00C08AC9 /* ___PROJECTNAMEASIDENTIFIER___ViewController.xib */; };
 /* End PBXBuildFile section */
@@ -19,7 +19,7 @@
 		D851B1A91279460F00C08AC9 /* PBXBuildRule */ = {
 			isa = PBXBuildRule;
 			compilerSpec = com.apple.compilers.proxy.script;
-			filePatterns = "*.clay";
+			filePatterns = "*.clya";
 			fileType = pattern.proxy;
 			isEditable = 1;
 			outputFiles = (
@@ -35,7 +35,7 @@
 		1DF5F4DF0D08C38300B7A737 /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
 		288765A40DF7441C002DB57D /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreGraphics.framework; path = System/Library/Frameworks/CoreGraphics.framework; sourceTree = SDKROOT; };
 		8D1107310486CEB800E47090 /* ___PROJECTNAMEASIDENTIFIER___-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "___PROJECTNAMEASIDENTIFIER___-Info.plist"; plistStructureDefinitionIdentifier = "com.apple.xcode.plist.structure-definition.iphone.info-plist"; sourceTree = "<group>"; };
-		D851B18C127943E300C08AC9 /* main.clay */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = main.clay; sourceTree = "<group>"; };
+		D851B18C127943E300C08AC9 /* main.clya */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = main.clya; sourceTree = "<group>"; };
 		D851B18E127944C500C08AC9 /* ___PROJECTNAMEASIDENTIFIER___ */ = {isa = PBXFileReference; explicitFileType = folder; path = "___PROJECTNAMEASIDENTIFIER___"; sourceTree = "<group>"; };
 		D851B26512794D4D00C08AC9 /* MainWindow.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = MainWindow.xib; sourceTree = "<group>"; };
 		D851B26812794E7D00C08AC9 /* ___PROJECTNAMEASIDENTIFIER___ViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = "___PROJECTNAMEASIDENTIFIER___ViewController.xib"; sourceTree = "<group>"; };
@@ -98,7 +98,7 @@
 			isa = PBXGroup;
 			children = (
 				D851B18E127944C500C08AC9 /* ___PROJECTNAMEASIDENTIFIER___ */,
-				D851B18C127943E300C08AC9 /* main.clay */,
+				D851B18C127943E300C08AC9 /* main.clya */,
 			);
 			name = Sources;
 			sourceTree = "<group>";
@@ -165,7 +165,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				D851B1A4127945ED00C08AC9 /* main.clay in Sources */,
+				D851B1A4127945ED00C08AC9 /* main.clya in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -6,22 +6,22 @@ default :
 macosx : macosx64 macosx32
 
 macosx64 :
-	clay-bindgen -m64 generated_from_macosx.h -o generated.macosx.x86.64.clay
+	clya-bindgen -m64 generated_from_macosx.h -o generated.macosx.x86.64.clya
 
 macosx32 :
-	clay-bindgen -m32 generated_from_macosx.h -o generated.macosx.x86.32.clay
+	clya-bindgen -m32 generated_from_macosx.h -o generated.macosx.x86.32.clya
 
 ios:
-	clay-bindgen -isysroot $(IOS_SDK_ROOT) -arch armv6 generated_from_macosx.h -o generated.macosx.arm.clay
+	clya-bindgen -isysroot $(IOS_SDK_ROOT) -arch armv6 generated_from_macosx.h -o generated.macosx.arm.clya
 
 linux32 :
-	clay-bindgen -D_FILE_OFFSET_BITS=64 generated_from_linux.h -o generated.linux.32.clay
+	clya-bindgen -D_FILE_OFFSET_BITS=64 generated_from_linux.h -o generated.linux.32.clya
 
 linux64 :
-	clay-bindgen generated_from_linux.h -o generated.linux.64.clay
+	clya-bindgen generated_from_linux.h -o generated.linux.64.clya
 
 freebsd32 :
-	clay-bindgen generated_from_freebsd.h -o generated.freebsd.32.clay
+	clya-bindgen generated_from_freebsd.h -o generated.freebsd.32.clya
 
 freebsd64 :
-	clay-bindgen generated_from_freebsd.h -o generated.freebsd.64.clay
+	clya-bindgen generated_from_freebsd.h -o generated.freebsd.64.clya

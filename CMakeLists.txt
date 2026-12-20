@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(clay)
+project(clya)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -43,10 +43,10 @@ elseif(WIN32)
 endif()
 
 set(BUILD_BINDGEN True CACHE BOOL
-    "Build the clay-bindgen tool for generating Clay bindings from C header files.")
+    "Build the clya-bindgen tool for generating Clya bindings from C header files.")
 
-install(DIRECTORY doc/ DESTINATION share/doc/clay)
-install(DIRECTORY examples/ DESTINATION share/doc/clay/examples)
+install(DIRECTORY doc/ DESTINATION share/doc/clya)
+install(DIRECTORY examples/ DESTINATION share/doc/clya/examples)
 install(DIRECTORY lib-clay DESTINATION lib)
 
 add_subdirectory(compiler)
@@ -55,5 +55,5 @@ add_subdirectory(tools)
 
 if(Python3_Interpreter_FOUND)
     add_custom_target(test "${Python3_EXECUTABLE}" "${PROJECT_SOURCE_DIR}/test/runtests.py" --buildflags="-Dtest.minimal")
-    add_dependencies(test clay)
+    add_dependencies(test clya)
 endif()

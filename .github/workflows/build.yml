@@ -1,4 +1,4 @@
-name: NewClay build and tests
+name: Clya build and tests
 
 on:
   push:
@@ -30,7 +30,11 @@ jobs:
       - name: Build
         run: cmake --build build
       - name: Run original tests
-        run: cmake --build build --target test
+        shell: bash
+        run: |
+          build/compiler/clya --version
+          cmake --build build --target test | tee build/results.txt
+          grep -Fx 'Passed: 424' build/results.txt
       - name: Show test failures
         if: failure()
         run: if [ -f build/testlog.txt ]; then cat build/testlog.txt; fi

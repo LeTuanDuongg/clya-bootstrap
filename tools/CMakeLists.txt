@@ -1,5 +1,5 @@
 set(BINDGEN_SOURCES
-    bindgen.clay
+    bindgen.clya
 )
 
 if (WIN32)
@@ -13,19 +13,19 @@ else (WIN32)
 endif (WIN32)
 
 if(BUILD_BINDGEN)
-    add_custom_command(OUTPUT ${clay_BINARY_DIR}/tools/clay-bindgen${CMAKE_EXECUTABLE_SUFFIX}
+    add_custom_command(OUTPUT ${clya_BINARY_DIR}/tools/clya-bindgen${CMAKE_EXECUTABLE_SUFFIX}
         DEPENDS
-            clay
+            clya
             ${BINDGEN_SOURCES}
-        COMMAND clay
-            -I${clay_SOURCE_DIR}/lib-clay
-            -I${clay_SOURCE_DIR}/tools
-            -o ${clay_BINARY_DIR}/tools/clay-bindgen${CMAKE_EXECUTABLE_SUFFIX}
+        COMMAND clya
+            -I${clya_SOURCE_DIR}/lib-clay
+            -I${clya_SOURCE_DIR}/tools
+            -o ${clya_BINARY_DIR}/tools/clya-bindgen${CMAKE_EXECUTABLE_SUFFIX}
             ${LIBCLANG_LDFLAGS}
-            ${clay_SOURCE_DIR}/tools/bindgen.clay)
+            ${clya_SOURCE_DIR}/tools/bindgen.clya)
 
-    add_custom_target(build-clay-bindgen ALL
-        DEPENDS ${clay_BINARY_DIR}/tools/clay-bindgen${CMAKE_EXECUTABLE_SUFFIX})
-    install(PROGRAMS ${clay_BINARY_DIR}/tools/clay-bindgen${CMAKE_EXECUTABLE_SUFFIX}
+    add_custom_target(build-clya-bindgen ALL
+        DEPENDS ${clya_BINARY_DIR}/tools/clya-bindgen${CMAKE_EXECUTABLE_SUFFIX})
+    install(PROGRAMS ${clya_BINARY_DIR}/tools/clya-bindgen${CMAKE_EXECUTABLE_SUFFIX}
         DESTINATION bin)
 endif(BUILD_BINDGEN)

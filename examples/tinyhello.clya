@@ -7,7 +7,7 @@
 //
 // Build instructions:
 //
-//   clay -no-exceptions -c tinyhello.clay
+//   clya -no-exceptions -c tinyhello.clya
 //   ld -o tinyhello tinyhello.o
 //   strip tinyhello
 //

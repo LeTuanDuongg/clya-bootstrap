@@ -1,2 +1,2 @@
-generated.clay: 
-	clay-bindgen -match expat -import unix -import libc -o generated.clay generated_from.h
+generated.clya:
+	clya-bindgen -match expat -import unix -import libc -o generated.clya generated_from.h

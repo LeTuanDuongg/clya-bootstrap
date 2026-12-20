@@ -14,7 +14,7 @@ tags
 *.out
 bin/
 build*/
-/clay
+/clya
 compiler/src/*.o
 compiler/src/*.dep
 .gdb_history
@@ -24,7 +24,7 @@ main
 
 claysource.*
 
-clay.exe
+clya.exe
 vs2008/*.ncb
 vs2008/*.suo
 vs2008/*.user

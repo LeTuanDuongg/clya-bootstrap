@@ -10,14 +10,14 @@
 		1DDD58160DA1D0A300B32029 /* MainMenu.xib in Resources */ = {isa = PBXBuildFile; fileRef = 1DDD58140DA1D0A300B32029 /* MainMenu.xib */; };
 		8D11072B0486CEB800E47090 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 089C165CFE840E0CC02AAC07 /* InfoPlist.strings */; };
 		8D11072F0486CEB800E47090 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1058C7A1FEA54F0111CA2CBB /* Cocoa.framework */; };
-		D8A96AF7127930DA00D1990D /* main.clay in Sources */ = {isa = PBXBuildFile; fileRef = D8A96AF61279307700D1990D /* main.clay */; };
+		D8A96AF7127930DA00D1990D /* main.clya in Sources */ = {isa = PBXBuildFile; fileRef = D8A96AF61279307700D1990D /* main.clya */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXBuildRule section */
 		D8A96B0F1279331600D1990D /* PBXBuildRule */ = {
 			isa = PBXBuildRule;
 			compilerSpec = com.apple.compilers.proxy.script;
-			filePatterns = "*.clay";
+			filePatterns = "*.clya";
 			fileType = pattern.proxy;
 			isEditable = 1;
 			outputFiles = (
@@ -36,7 +36,7 @@
 		29B97325FDCFA39411CA2CEA /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = /System/Library/Frameworks/Foundation.framework; sourceTree = "<absolute>"; };
 		8D1107310486CEB800E47090 /* ___PROJECTNAMEASIDENTIFIER___-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "___PROJECTNAMEASIDENTIFIER___-Info.plist"; sourceTree = "<group>"; };
 		8D1107320486CEB800E47090 /* ___PROJECTNAME___.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "___PROJECTNAME___.app"; sourceTree = BUILT_PRODUCTS_DIR; };
-		D8A96AF61279307700D1990D /* main.clay */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = main.clay; sourceTree = "<group>"; };
+		D8A96AF61279307700D1990D /* main.clya */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = main.clya; sourceTree = "<group>"; };
 		D8A96B03127931BB00D1990D /* ___PROJECTNAMEASIDENTIFIER___ */ = {isa = PBXFileReference; lastKnownFileType = folder; path = "___PROJECTNAMEASIDENTIFIER___"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -93,7 +93,7 @@
 			isa = PBXGroup;
 			children = (
 				D8A96B03127931BB00D1990D /* ___PROJECTNAMEASIDENTIFIER___ */,
-				D8A96AF61279307700D1990D /* main.clay */,
+				D8A96AF61279307700D1990D /* main.clya */,
 			);
 			name = Sources;
 			sourceTree = "<group>";
@@ -180,7 +180,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				D8A96AF7127930DA00D1990D /* main.clay in Sources */,
+				D8A96AF7127930DA00D1990D /* main.clya in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

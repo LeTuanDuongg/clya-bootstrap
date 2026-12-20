@@ -1,7 +1,7 @@
 ifdef IOS_SDK_ROOT
-all: generated.macosx.x86.32.clay generated.macosx.x86.64.clay generated.macosx.arm.clay
+all: generated.macosx.x86.32.clya generated.macosx.x86.64.clya generated.macosx.arm.clya
 else
-all: generated.macosx.x86.32.clay generated.macosx.x86.64.clay
+all: generated.macosx.x86.32.clya generated.macosx.x86.64.clya
 endif
 
 CLAY_BINDGEN_FLAGS = \
@@ -13,11 +13,11 @@ CLAY_BINDGEN_FLAGS_X86 = \
 CLAY_BINDGEN_FLAGS_ARM = \
     -match /MobileCoreServices
 
-generated.macosx.x86.32.clay: generated_from_x86.h
-	clay-bindgen -arch i386 $(CLAY_BINDGEN_FLAGS_X86) -o $@ $<
-generated.macosx.x86.64.clay: generated_from_x86.h
-	clay-bindgen -arch x86_64 $(CLAY_BINDGEN_FLAGS_X86) -o $@ $<
+generated.macosx.x86.32.clya: generated_from_x86.h
+	clya-bindgen -arch i386 $(CLAY_BINDGEN_FLAGS_X86) -o $@ $<
+generated.macosx.x86.64.clya: generated_from_x86.h
+	clya-bindgen -arch x86_64 $(CLAY_BINDGEN_FLAGS_X86) -o $@ $<
 
-generated.macosx.arm.clay: generated_from_arm.h
-	clay-bindgen -arch armv6 -isysroot $(IOS_SDK_ROOT) $(CLAY_BINDGEN_FLAGS_ARM) -o $@ $<
+generated.macosx.arm.clya: generated_from_arm.h
+	clya-bindgen -arch armv6 -isysroot $(IOS_SDK_ROOT) $(CLAY_BINDGEN_FLAGS_ARM) -o $@ $<
 

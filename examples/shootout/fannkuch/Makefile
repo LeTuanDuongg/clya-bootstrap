@@ -1,8 +1,8 @@
 
 all : clay_fannkuch.exe c_fannkuch.exe cpp_fannkuch.exe
 
-clay_fannkuch.exe : fannkuch.clay
-	clay -no-exceptions -o clay_fannkuch.exe fannkuch.clay
+clay_fannkuch.exe : fannkuch.clya
+	clya -no-exceptions -o clay_fannkuch.exe fannkuch.clya
 
 c_fannkuch.exe : fannkuch.c
 	clang -O3 -o c_fannkuch.exe fannkuch.c

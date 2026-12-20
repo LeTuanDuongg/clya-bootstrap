@@ -283,8 +283,8 @@ static bool generateBinary(llvm::Module *module,
 
 static void usage(char *argv0)
 {
-    llvm::errs() << "usage: " << argv0 << " <options> <clay file>\n";
-    llvm::errs() << "       " << argv0 << " <options> -e <clay code>\n";
+    llvm::errs() << "usage: " << argv0 << " <options> <Clya file>\n";
+    llvm::errs() << "       " << argv0 << " <options> -e <Clya code>\n";
     llvm::errs() << "options:\n";
     llvm::errs() << "  -o <file>             specify output file\n";
     llvm::errs() << "  -target <target>      set target platform for code generation\n";
@@ -330,7 +330,7 @@ static void usage(char *argv0)
     llvm::errs() << "  -L<dir>               add <dir> to library search path\n";
     llvm::errs() << "  -Wl,<opts>            pass flags to linker\n";
     llvm::errs() << "  -l<lib>               link with library <lib>\n";
-    llvm::errs() << "  -I<path>              add <path> to clay module search path\n";
+    llvm::errs() << "  -I<path>              add <path> to Clya module search path\n";
     llvm::errs() << "  -deps                 keep track of the dependencies of the currently\n";
     llvm::errs() << "                        compiling file and write them to the file\n";
     llvm::errs() << "                        specified by -o-deps\n";
@@ -371,7 +371,7 @@ static string exeExtensionForTarget(llvm::Triple const &triple) {
 }
 
 static void printVersion() {
-    llvm::errs() << "clay compiler version " CLAY_COMPILER_VERSION
+    llvm::errs() << "Clya compiler version " CLAY_COMPILER_VERSION
             ", language version " CLAY_LANGUAGE_VERSION " ("
 #ifdef GIT_ID
          << "git id " << GIT_ID << ", "
@@ -776,14 +776,14 @@ int main2(int argc, char **argv, char const* const* envp) {
             ++i;
             if (clayFile.empty()) {
                 if (i != argc - 1) {
-                    llvm::errs() << "error: clay file already specified: " << argv[i]
+                    llvm::errs() << "error: Clya file already specified: " << argv[i]
                          << ", unrecognized parameter: " << argv[i+1] << '\n';
                     return 1;
                 }
                 clayFile = argv[i];
             } else {
                 if (i != argc) {
-                    llvm::errs() << "error: clay file already specified: " << clayFile
+                    llvm::errs() << "error: Clya file already specified: " << clayFile
                          << ", unrecognized parameter: " << argv[i] << '\n';
                     return 1;
                 }
@@ -797,7 +797,7 @@ int main2(int argc, char **argv, char const* const* envp) {
         }       
         else if (strstr(argv[i], "-") != argv[i]) {
             if (!clayFile.empty()) {
-                llvm::errs() << "error: clay file already specified: " << clayFile
+                llvm::errs() << "error: Clya file already specified: " << clayFile
                      << ", unrecognized parameter: " << argv[i] << '\n';
                 return 1;
             }
@@ -821,7 +821,7 @@ int main2(int argc, char **argv, char const* const* envp) {
     }
     else {
         if (clayScript.empty() && clayFile.empty()) {
-            llvm::errs() << "error: clay file not specified\n";
+            llvm::errs() << "error: Clya file not specified\n";
             return 1;
         }
         if (!clayScript.empty() && !clayFile.empty()) {

@@ -129,20 +129,20 @@ static void initModuleSuffixes() {
     moduleSuffixes.push_back(sout.str()); \
     buf.clear();
 
-    ADD_SUFFIX("." << os << "." << cpu << "." << bits << ".clay")
-    ADD_SUFFIX("." << os << "." << cpu << ".clay")
-    ADD_SUFFIX("." << os << "." << bits << ".clay")
-    ADD_SUFFIX("." << cpu << "." << bits << ".clay")
-    ADD_SUFFIX("." << os << ".clay")
-    ADD_SUFFIX("." << cpu << ".clay")
-    ADD_SUFFIX("." << bits << ".clay")
+    ADD_SUFFIX("." << os << "." << cpu << "." << bits << ".clya")
+    ADD_SUFFIX("." << os << "." << cpu << ".clya")
+    ADD_SUFFIX("." << os << "." << bits << ".clya")
+    ADD_SUFFIX("." << cpu << "." << bits << ".clya")
+    ADD_SUFFIX("." << os << ".clya")
+    ADD_SUFFIX("." << cpu << ".clya")
+    ADD_SUFFIX("." << bits << ".clya")
     if (!osgroup.empty()) {
-        ADD_SUFFIX("." << osgroup << ".clay")
+        ADD_SUFFIX("." << osgroup << ".clya")
     }
 
 #undef ADD_SUFFIX
 
-    moduleSuffixes.push_back(llvm::StringRef(".clay"));
+    moduleSuffixes.push_back(llvm::StringRef(".clya"));
 }
 
 void initLoader() {

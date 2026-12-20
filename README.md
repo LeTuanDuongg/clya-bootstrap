@@ -1,42 +1,31 @@
-# NewClay
+# Clya
 
-[![Build and tests](https://github.com/LeTuanDuongg/newclay/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/LeTuanDuongg/newclay/actions/workflows/build.yml)
+[![Build and tests](https://github.com/LeTuanDuongg/clya-bootstrap/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/LeTuanDuongg/clya-bootstrap/actions/workflows/build.yml)
 
-NewClay maintains the original [Clay programming language](https://github.com/jckarter/clay)
-for modern C++17, LLVM, CMake and Python 3 toolchains. The compiler and
-standard library retain their upstream history, attribution and BSD license.
+Clya continues [NewClay](https://github.com/LeTuanDuongg/newclay/tree/5f01dec92607d9da1ca4dd42a29308df56cb9c9e)
+toward v2.0. It inherits the [Clay](https://github.com/jckarter/clay) language,
+C++17/LLVM compiler, standard library and original test suite.
+The [roadmap](ROADMAP.md) covers CMIR, language changes and eventual self-hosting.
 
-The separate Clya project targets a new language and C11 bootstrap.
-Bootstrap development is tracked in [LeTuanDuongg/clya-bootstrap](https://github.com/LeTuanDuongg/clya-bootstrap).
+## Phase 1
 
-## Project status
+The compiler is named `clya` and source files use `.clya`. See
+[Hello World](examples/hello.clya) and the [language reference](doc/language-reference.md).
+The inherited library directory remains `lib-clay/`.
 
-The [v0.1-baseline tag](https://github.com/LeTuanDuongg/newclay/tree/v0.1-baseline)
-preserves the working compiler and standard library on modern Linux.
-The [baseline build](https://github.com/LeTuanDuongg/newclay/actions/runs/50556472354)
-passed all 424 original tests with Clang and LLVM 21.1.8 and CMake 4.5.1.
+[GitHub Actions](.github/workflows/build.yml) builds on Ubuntu with Clang,
+LLVM, libclang, CMake, Ninja and Python 3. The baseline requires all 424
+original tests to pass. The runner executes the following commands.
 
-Development happens on `main`. Use the baseline tag for a fixed comparison point.
-
-## Build and test
-
-[GitHub Actions](https://github.com/LeTuanDuongg/newclay/actions/workflows/build.yml)
-runs on pushes to `main` and supports manual runs. The
-[workflow](.github/workflows/build.yml) installs CMake, Ninja, Clang, LLVM
-development files, libclang development files and Python 3 on `ubuntu-latest`.
-
-The CI runner uses these commands from the repository root with Clang selected.
-
-```sh
+~~~sh
 cmake -B build -G Ninja -DCMAKE_CXX_STANDARD=17
 cmake --build build
+build/compiler/clya --version
 cmake --build build --target test
-```
+~~~
 
-The compiler is built at `build/compiler/clay`. Start with
-[Hello World](examples/hello.clay) or browse the [examples](examples/).
+## Attribution
 
-## References
-
-- [Language reference](doc/language-reference.md) and [primitives](doc/primitives-reference.md) describe the inherited language.
-- [License](LICENSE.txt)
+See the [BSD license](LICENSE.txt), [authors](AUTHORS.txt) and notices in
+individual files. The [archived C11 experiment](archive/c11-seed/) retains
+its own MIT license and is outside the active build.

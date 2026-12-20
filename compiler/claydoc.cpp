@@ -127,7 +127,7 @@ int main(int argc, char **argv)
     std::error_code ec;
     for (llvm::sys::fs::recursive_directory_iterator it(inputDir, ec), ite; !ec && it != ite; it.increment(ec)) {
         auto status = it->status();
-        if (status && is_regular_file(*status) && endsWith(it->path(), ".clay")) {
+        if (status && is_regular_file(*status) && endsWith(it->path(), ".clya")) {
 
             std::string fqn;
 
