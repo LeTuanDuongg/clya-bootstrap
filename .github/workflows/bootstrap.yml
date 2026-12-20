@@ -34,6 +34,6 @@ jobs:
           build/clya emit-c tests/smoke.clya > build/repeat.c
           cmp build/smoke.c build/repeat.c
           printf '/* unterminated' > build/invalid.clya
-          ! build/clya emit-c build/invalid.clya > /dev/null
-          ! build/clya emit-c build/missing.clya > /dev/null
-          ! build/clya
+          if build/clya emit-c build/invalid.clya > /dev/null; then exit 1; fi
+          if build/clya emit-c build/missing.clya > /dev/null; then exit 1; fi
+          if build/clya; then exit 1; fi
