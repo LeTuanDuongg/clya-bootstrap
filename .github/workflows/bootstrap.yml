@@ -1,0 +1,39 @@
+name: Clya bootstrap
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  seed:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cc: [gcc, clang]
+    env:
+      CC: ${{ matrix.cc }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Stage 0
+        run: |
+          mkdir -p build
+          "$CC" -std=c11 -pedantic-errors -Wall -Wextra -Werror seed/main.c -o build/clya
+      - name: Translate, compile and run the smoke program
+        run: |
+          build/clya emit-c tests/smoke.clya > build/smoke.c
+          "$CC" -std=c11 -pedantic-errors -Wall -Wextra -Werror build/smoke.c -o build/smoke
+          build/smoke > build/actual.txt
+          printf 'record proc let\n9\n' > build/expected.txt
+          diff -u build/expected.txt build/actual.txt
+      - name: Check seed output reproducibility and error exits
+        run: |
+          build/clya emit-c tests/smoke.clya > build/repeat.c
+          cmp build/smoke.c build/repeat.c
+          printf '/* unterminated' > build/invalid.clya
+          ! build/clya emit-c build/invalid.clya > /dev/null
+          ! build/clya emit-c build/missing.clya > /dev/null
+          ! build/clya

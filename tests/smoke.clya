@@ -1,0 +1,25 @@
+#include <stdio.h>
+
+/* record, proc and let are preserved inside comments. */
+record Counter {
+    int value;
+};
+
+proc void advance(record Counter *counter, int count)
+{
+    for (let int i = 0; i < count; ++i) {
+        if (i % 2 == 0)
+            counter->value += i;
+        else
+            counter->value += 1;
+    }
+}
+
+proc int main(void)
+{
+    let record Counter counter = { 1 };
+    advance(&counter, 5);
+    puts("record proc let");
+    printf("%d\n", counter.value);
+    return counter.value != 9;
+}
