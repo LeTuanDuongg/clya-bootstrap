@@ -1,0 +1,12 @@
+#include <stdio.h>
+
+proc int main(void)
+{
+    let int values[] = {2, 3, 5};
+    let int *cursor = values;
+    let int sum = 0;
+    while (cursor != values + 3)
+        sum += *cursor++;
+    printf("%d\n", sum);
+    return sum != 10;
+}

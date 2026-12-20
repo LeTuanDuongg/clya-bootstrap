@@ -8,3 +8,5 @@
 - Stage 2 and Stage 3 must emit byte-identical C from the same compiler sources.
 - Pause after verifying Stage 0 for review before implementing Stage 1.
 - Retain the seed until a reproducible replacement bootstrap exists.
+- License original Clya files under MIT, copyright LeTuanDuongg.
+- After the self-hosted v1.0 LTS release, accept bug fixes only.

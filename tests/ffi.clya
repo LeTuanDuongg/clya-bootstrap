@@ -1,0 +1,11 @@
+#include <stdio.h>
+/* proc and record are plaintext here. */
+#define TEXT "proc record"
+
+proc int main(void)
+{
+    // A quote inside a literal is preserved.
+    puts(TEXT);
+    printf("%c\n", '\'');
+    return 0;
+}

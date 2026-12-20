@@ -22,13 +22,16 @@ jobs:
         run: |
           mkdir -p build
           "$CC" -std=c11 -pedantic-errors -Wall -Wextra -Werror seed/main.c -o build/clya
-      - name: Translate, compile and run the smoke program
+      - name: Translate, compile and run three smoke programs
         run: |
-          build/clya emit-c tests/smoke.clya > build/smoke.c
-          "$CC" -std=c11 -pedantic-errors -Wall -Wextra -Werror build/smoke.c -o build/smoke
-          build/smoke > build/actual.txt
-          printf 'record proc let\n9\n' > build/expected.txt
-          diff -u build/expected.txt build/actual.txt
+          for name in smoke pointers ffi; do
+            build/clya emit-c "tests/$name.clya" > "build/$name.c"
+            "$CC" -std=c11 -pedantic-errors -Wall -Wextra -Werror "build/$name.c" -o "build/$name"
+            "build/$name" > "build/$name.txt"
+          done
+          printf 'record proc let\n9\n' | diff -u - build/smoke.txt
+          printf '10\n' | diff -u - build/pointers.txt
+          printf "proc record\n'\n" | diff -u - build/ffi.txt
       - name: Check seed output reproducibility and error exits
         run: |
           build/clya emit-c tests/smoke.clya > build/repeat.c
@@ -37,3 +40,24 @@ jobs:
           if build/clya emit-c build/invalid.clya > /dev/null; then exit 1; fi
           if build/clya emit-c build/missing.clya > /dev/null; then exit 1; fi
           if build/clya; then exit 1; fi
+      - name: Detect the self-hosting compiler entry point
+        id: source
+        run: |
+          if [ -f src/main.clya ]; then
+            echo 'present=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'present=false' >> "$GITHUB_OUTPUT"
+            echo 'Stage 0 only. src/main.clya will enable the self-hosting check.'
+          fi
+      - name: Build Stage 1, Stage 2 and Stage 3
+        if: steps.source.outputs.present == 'true'
+        run: |
+          predecessor=build/clya
+          for stage in 1 2 3; do
+            target="build/clya-stage$stage"
+            "$predecessor" emit-c src/main.clya > "$target.c"
+            "$CC" -std=c11 -pedantic-errors "$target.c" -o "$target"
+            predecessor="$target"
+          done
+          cmp build/clya-stage2.c build/clya-stage3.c
+          sha256sum build/clya-stage2.c build/clya-stage3.c
